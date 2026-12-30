@@ -127,7 +127,13 @@ const Q = [
 ["Quem tem um pombo como animal de estimação?",["Raquel","Catarina Alta","Pedro","Francisca"],1],
 ["Para o Tiago (T), o que era o Natalim?",["Um Natal sem fim, em todas as cidades","Uma pessoa que nasce no dia de Natal","O presépio gigante de Estarreja","Um vinho quente de Natal"],0],
 ["Quem adormece instantaneamente em qualquer sítio?",["Francisca","Tiago Castelo","Pedro","Telma"],2],
-["Quem viu uma tartaruga a comer um cagalhão e mandou o relato completo por Messenger?",["Catarina Alta","Catarina Baixa","Francisca","Raquel"],1]
+["Quem viu uma tartaruga a comer um cagalhão e mandou o relato completo por Messenger?",["Catarina Alta","Catarina Baixa","Francisca","Raquel"],1],
+["Quem achava que ia a um date romântico, mas afinal a mesa estava marcada para 4 pessoas?",["Telma","Sofia","Raquel","Francisca"],0],
+["Quem sofreu bullying numa aula de Matemática, no secundário?",["Catarina Alta","Catarina Baixa","Telma","Raquel"],1],
+["Quem chegou quase meia hora atrasada ao exame nacional de Português do 9.º ano?",["Sofia","Catarina Baixa","Catarina Alta","Pedro"],2],
+["Quem arrasou um comediante de stand-up no próprio espetáculo dele?",["Pedro","Tiago Castelo","Tiago","Telma"],1],
+["Quem achava que \"pastel\" eram todas as tonalidades de bege do mundo?",["Tiago","Tiago Castelo","Pedro","Francisca"],0],
+["Quem apanha borracheiras à segunda-feira com 2 cervejas?",["Pedro","Tiago","Tiago Castelo","Sofia"],1]
 ].map((x,i)=>({n:i+1,text:x[0],opts:x[1],c:x[2],audio:(window.QF_AUDIO&&window.QF_AUDIO[i+1])||`${MEDIA}/q${String(i+1).padStart(2,'0')}.mp3`}));
 const EXTRA = window.QF_EXTRA || [];   // perguntas novas: [texto,[4 opções],índice certo,urlAudio?]
 EXTRA.forEach(x=>Q.push({n:Q.length+1,text:x[0],opts:x[1],c:x[2],audio:x[3]||''}));
@@ -229,7 +235,7 @@ if(IS_TV){
 
  function create(part){
   const r=(a,b)=>[...Array(b-a).keys()].map(i=>i+a);
-  const P1=[...r(0,17),34,35], P2=[...r(17,34),36,37], extra=r(38,Q.length);
+  const P1=[...r(0,17),34,35,38,41,43], P2=[...r(17,34),36,37,39,40,42], extra=r(44,Q.length);
   const order=part===1?P1:part===2?[...P2,...extra]:[...r(0,Q.length)];
   const keep=S.players||{};
   for(const k in keep){keep[k].score=0;keep[k].wrong=0;keep[k].ans={}}
@@ -272,7 +278,7 @@ if(IS_TV){
    app.innerHTML=`<div class="center"><h1 class="title" style="font-size:clamp(60px,10vw,140px);margin:0">QUEM FOI?</h1>
    <div style="font-size:30px;font-weight:800">🥂 Aleijadinhos da cabeça · Passagem de Ano 2027 🎆</div>
    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:20px">
-   <button class="btn" data-p="1">Parte 1 (19)</button><button class="btn" data-p="2">Parte 2 (19)</button><button class="btn" data-p="0">Jogo inteiro (${Q.length})</button></div>
+   <button class="btn" data-p="1">Parte 1 (22)</button><button class="btn" data-p="2">Parte 2 (22)</button><button class="btn" data-p="0">Jogo inteiro (${Q.length})</button></div>
    <div class="hint">Abre isto no portátil ligado à TV e põe em ecrã inteiro (F11).</div></div>`;
    app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ac();create(+b.dataset.p)});
    return;
