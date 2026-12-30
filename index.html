@@ -13,6 +13,7 @@ html,body{margin:0;height:100%}
 body{font-family:Montserrat,Arial,sans-serif;color:#fff;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#4a1170);background-attachment:fixed;overflow-x:hidden}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:0}
 #app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+#app.fit{height:100vh;overflow:hidden}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 .btn{background:var(--gold);color:#2a0b5e;font-weight:900;font-size:22px;padding:16px 30px;box-shadow:0 6px 0 #b8860b}
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b8860b}
@@ -25,8 +26,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* TV */
 .tvtop{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;font-weight:800;font-size:22px}
-.qtext{font-weight:900;font-size:clamp(28px,3.6vw,56px);line-height:1.12;text-align:center;padding:4px 40px 12px;text-shadow:0 3px 0 #0006}
-.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;padding:0 24px 24px}
+.qtext{font-weight:900;font-size:clamp(24px,min(3.6vw,6vh),56px);line-height:1.12;text-align:center;padding:4px 40px 12px;text-shadow:0 3px 0 #0006}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;padding:0 24px 24px}
 .tile{position:relative;border-radius:22px;overflow:hidden;display:flex;transition:opacity .4s,transform .4s;min-height:0}
 .tile .pics{flex:1;display:flex;gap:6px;padding:8px;min-height:0}
 .tile .pics img{flex:1;width:0;height:100%;object-fit:cover;border-radius:16px;background:#0003}
@@ -273,6 +274,7 @@ if(IS_TV){
  }
  function render(){
   fxOn = S.phase==='home'||S.phase==='lobby'||S.phase==='final';
+  app.classList.toggle('fit', S.phase==='question'||S.phase==='reveal');
   const pl=Object.values(S.players||{});
   if(S.phase==='home'){
    app.innerHTML=`<div class="center"><h1 class="title" style="font-size:clamp(60px,10vw,140px);margin:0">QUEM FOI?</h1>
