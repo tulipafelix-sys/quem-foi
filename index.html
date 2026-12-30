@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Quem Foi? Aleijadinhos 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0b0630;--bg2:#2a0b5e;--gold:#ffcf3a;--red:#e21b3c;--blue:#1368ce;--yel:#d89e00;--grn:#26890c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font-family:Montserrat,Arial,sans-serif;color:#fff;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#4a1170);background-attachment:fixed;overflow-x:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px}
+.btn{background:var(--gold);color:#2a0b5e;font-weight:900;font-size:22px;padding:16px 30px;box-shadow:0 6px 0 #b8860b}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b8860b}
+.btn.sec{background:#ffffff22;color:#fff;box-shadow:none;font-size:18px;padding:12px 20px}
+.title{font-weight:900;letter-spacing:1px;text-align:center;background:linear-gradient(#fff4b0,#ffcf3a 50%,#c78a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ffcf3a88)}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+.av{border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid var(--gold);background:#fff2}
+.pop{animation:pop .4s ease-out}
+@keyframes pop{0%{transform:scale(.2);opacity:0}80%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* TV */
+.tvtop{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;font-weight:800;font-size:22px}
+.qtext{font-weight:900;font-size:clamp(28px,3.6vw,56px);line-height:1.12;text-align:center;padding:4px 40px 12px;text-shadow:0 3px 0 #0006}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;padding:0 24px 24px}
+.tile{position:relative;border-radius:22px;overflow:hidden;display:flex;transition:opacity .4s,transform .4s;min-height:0}
+.tile .pics{flex:1;display:flex;gap:6px;padding:8px;min-height:0}
+.tile .pics img{flex:1;width:0;height:100%;object-fit:cover;border-radius:16px;background:#0003}
+.tile .lbl{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 10px 70px;font-weight:900;font-size:clamp(20px,2.3vw,38px);text-shadow:0 2px 0 #0007}
+.shape{position:absolute;left:14px;bottom:10px;width:44px;height:44px}
+.tile.dim{opacity:.25;transform:scale(.97)}
+.tile.ok{outline:8px solid #fff;transform:scale(1.02)}
+.tile .cnt{position:absolute;top:12px;right:14px;background:#000a;border-radius:30px;padding:4px 14px;font-weight:900;font-size:28px}
+.bar{height:14px;background:#ffffff22;margin:0 24px 12px;border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);width:100%}
+.c0{background:var(--red)}.c1{background:var(--blue)}.c2{background:var(--yel)}.c3{background:var(--grn)}
+.lobby{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:20px 50px;flex:1}
+.qrbox{background:#fff;padding:18px;border-radius:24px;text-align:center;color:#2a0b5e;font-weight:900}
+.players{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.pl{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:20px;width:120px}
+.pl .ini{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:900;background:#ffffff33;border:4px solid var(--gold)}
+.rank{width:min(900px,92vw);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:16px;background:#ffffff18;border-radius:16px;padding:10px 18px;font-weight:800;font-size:26px}
+.row .pos{width:40px;font-weight:900;color:var(--gold)}
+.row .nm{flex:1;text-align:left}
+.row .gain{color:#7dff8a;font-size:20px}
+.podium{display:flex;align-items:flex-end;gap:24px;justify-content:center}
+.pod{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:900;font-size:24px}
+.pod .blk{width:170px;border-radius:16px 16px 0 0;display:grid;place-items:center;font-size:56px;background:linear-gradient(#ffcf3a,#c78a00);color:#2a0b5e}
+.shots{width:min(1000px,94vw);display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.shot{background:#ffffff18;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;text-align:left}
+.ctrl{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:20px;align-items:center}
+.ctrl button{width:44px;height:44px;font-size:26px;font-weight:900;background:#ffffff33;color:#fff}
+/* Telemóvel */
+.ph{padding:16px;gap:16px}
+.ph input{font:inherit;font-size:22px;padding:14px 16px;border-radius:14px;border:0;width:100%;max-width:420px;text-align:center;font-weight:800}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:420px}
+.pick button{background:#ffffff18;color:#fff;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:13px}
+.pick button.sel{background:var(--gold);color:#2a0b5e}
+.pick img{width:64px;height:64px}
+.pgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;width:100%}
+.pbtn{border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:900;font-size:19px;padding:10px;min-height:150px;box-shadow:0 6px 0 #0005}
+.pbtn .mini{display:flex;gap:4px}
+.pbtn .mini img{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid #fff}
+.pbtn svg{width:34px;height:34px}
+.big{font-size:42px;font-weight:900}
+.res{border-radius:26px;padding:30px 24px;width:100%;max-width:440px}
+.hint{opacity:.8;font-size:16px}
+.small{font-size:15px;opacity:.85}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="app"><div class="center"><h1 class="title" style="font-size:64px">QUEM FOI?</h1><p>A carregar…</p></div></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+// ====== CONFIG ======
+const MEDIA = window.QF_MEDIA || '.';   // onde estão /avatars e /audio
+const PFX = 'aleijadinhos-quemfoi-2027-';
+const TIME = 20;                                   // segundos por pergunta
+const PEOPLE = {
+  tiago:{n:'Tiago (T)'}, sofia:{n:'Sofia'}, pedro:{n:'Pedro'}, raquel:{n:'Raquel'}, francisca:{n:'Francisca'},
+  catarina_alta:{n:'Catarina Alta'}, catarina_baixa:{n:'Catarina Baixa'}, telma:{n:'Telma'}, tiago_castelo:{n:'Tiago Castelo'}
+};
+const KEY = {'Tiago':'tiago','Sofia':'sofia','Pedro':'pedro','Raquel':'raquel','Francisca':'francisca','Catarina Alta':'catarina_alta','Catarina Baixa':'catarina_baixa','Catarina':'catarina_baixa','Telma':'telma','Tiago Castelo':'tiago_castelo'};
+const Q = [
+["Quem gosta muito de voar na companhia de abelharucos?",["Sofia","Raquel","Francisca","Pedro"],1],
+["Quem faz uns ovos mexidos dignos de restaurante estrelado?",["Francisca","Tiago","Telma","Raquel"],0],
+["Quem pediu uma \"maminha\" e levou com uma travessa de arroz e feijão preto?",["Pedro","Tiago Castelo","Tiago","Sofia"],2],
+["Quem não funciona com fast-charger (long sleeper)?",["Raquel","Catarina Alta","Sofia","Francisca"],2],
+["Quem gosta de surfar, já trabalhou na Decathlon e levou uma t-shirt Nike para a Adidas?",["Pedro","Tiago","Tiago Castelo","Telma"],0],
+["Quem já andou a sair com um rapaz chamado Sócrates Homero?",["Francisca","Sofia","Raquel","Catarina Baixa"],1],
+["Quem comeu um space cake em Amesterdão, vomitou no pijama e continuou a dormir?",["Raquel","Telma","Sofia","Francisca"],2],
+["Quem perdeu o soutien numa bebedeira épica?",["Sofia","Francisca","Catarina Alta","Raquel"],0],
+["Quem já foi junto ver um peep show?",["Telma e Pedro","Sofia e Raquel","Francisca e Tiago","Catarina e Tiago Castelo"],1],
+["Quem já pisou um poio de cocó na praia, descalça?",["Catarina Baixa","Raquel","Sofia","Telma"],0],
+["Quem já levou na testa com uma bola cheia de cocó?",["Pedro","Catarina Baixa","Francisca","Tiago"],1],
+["Quem ligou 5 minutos antes do 1.º date para confirmar que não ia ter com um mafioso?",["Tiago","Pedro","Tiago Castelo","Telma"],2],
+["Quem teve de substituir uma colega no espetáculo de ballet da festa de Natal da escola?",["Pedro","Tiago Castelo","Tiago","Francisca"],1],
+["Em quem é que uma gaivota fez cocó por cima dos ombros?",["Tiago Castelo","Sofia","Raquel","Pedro"],0],
+["Quem mandou um jato de vómito que cobriu uma escadaria inteira?",["Tiago","Telma","Tiago Castelo","Catarina Alta"],2],
+["Quem fingia fumar um charro nas aulas da faculdade, sem nunca ter fumado nenhum?",["Tiago","Pedro","Raquel","Tiago Castelo"],1],
+["Quem prefere saltar o portão da própria casa a levar as chaves?",["Sofia","Telma","Francisca","Raquel"],2],
+["Quem chorou baba e ranho porque a gata tinha fugido... e a gata estava em casa?",["Raquel","Francisca","Catarina Baixa","Sofia"],0],
+["Quem é especialista na posição batedeira elétrica?",["Raquel","Francisca","Sofia","Catarina Alta"],1],
+["Na acampada, quem se safou da porrada da polícia porque ia a pé, bêbada?",["Sofia","Raquel","Francisca","Telma"],3],
+["Quem é um perigo a conduzir barcos e faz peões?",["Sofia","Pedro","Tiago","Francisca"],0],
+["Quem é a maior fã de vinho tinto?",["Telma","Catarina Baixa","Raquel","Francisca"],2],
+["Ao pé de quem se pode dar puns à vontade, porque não tem olfato?",["Tiago Castelo","Pedro","Tiago","Sofia"],1],
+["Quem fez um escândalo no Continente a gritar que um robô da Xiaomi estava estragado?",["Tiago","Pedro","Tiago Castelo","Telma"],2],
+["Quem bebeu, no cinema, o sumo da senhora do lado em vez da própria Coca-Cola?",["Telma","Sofia","Catarina Baixa","Raquel"],0],
+["Quem mandou um postal de Natal à polícia a pedir perdão de uma dívida (e levou uma sanção)?",["Pedro","Telma","Tiago Castelo","Francisca"],1],
+["Quem pôs restos de borracha no cabelo, na primeira classe, para o cabelo crescer?",["Catarina Baixa","Raquel","Catarina Alta","Sofia"],2],
+["Quem nunca chegou a entrar na Queima de Aveiro?",["Catarina Alta","Telma","Catarina Baixa","Francisca"],0],
+["Quem comeu o hambúrguer da amiga, porque ela estava KO e não respondia?",["Pedro","Tiago","Telma","Sofia"],2],
+["Quem foi salva por um escuteiro de cair ao Douro, na Ribeira?",["Raquel","Telma","Sofia","Catarina Baixa"],1],
+["Quem teve a primeira borracheira em Vila d'Este, com a Telma?",["Catarina Alta","Francisca","Catarina Baixa","Raquel"],2],
+["Quem segue o GPS até ao infinito, mesmo que dê a uma casa privada no Gerês?",["Francisca","Sofia","Tiago","Raquel"],1],
+["Quem diz que quase todos os episódios tristes da vida dela envolvem cocó?",["Sofia","Telma","Raquel","Catarina Baixa"],3],
+["Quem já desmaiou no trabalho, foi levar soro e voltou como se nada fosse?",["Raquel","Catarina Alta","Telma","Sofia"],1],
+["Quem tem um pombo como animal de estimação?",["Raquel","Catarina Alta","Pedro","Francisca"],1],
+["Para o Tiago (T), o que era o Natalim?",["Um Natal sem fim, em todas as cidades","Uma pessoa que nasce no dia de Natal","O presépio gigante de Estarreja","Um vinho quente de Natal"],0],
+["Quem adormece instantaneamente em qualquer sítio?",["Francisca","Tiago Castelo","Pedro","Telma"],2],
+["Quem viu uma tartaruga a comer um cagalhão e mandou o relato completo por Messenger?",["Catarina Alta","Catarina Baixa","Francisca","Raquel"],1]
+].map((x,i)=>({n:i+1,text:x[0],opts:x[1],c:x[2],audio:(window.QF_AUDIO&&window.QF_AUDIO[i+1])||`${MEDIA}/q${String(i+1).padStart(2,'0')}.mp3`}));
+const EXTRA = window.QF_EXTRA || [];   // perguntas novas: [texto,[4 opções],índice certo,urlAudio?]
+EXTRA.forEach(x=>Q.push({n:Q.length+1,text:x[0],opts:x[1],c:x[2],audio:x[3]||''}));
+
+const $ = s=>document.querySelector(s);
+const app = $('#app');
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const avUrl = k=>`${MEDIA}/av_${k}.webp`;
+const peopleOf = opt => { if(KEY[opt]) return [KEY[opt]]; const ks=opt.split(' e ').map(s=>KEY[s.trim()]); return ks.every(Boolean)?ks:[]; };
+const label = opt => !peopleOf(opt).length ? opt : opt.split(' e ').map(s=>s.trim()==='Tiago'?'Tiago (T)':(s.trim()==='Catarina'?'Catarina Baixa':s.trim())).join(' e ');
+const SHAPES = [
+ '<svg viewBox="0 0 40 40" class="shape"><polygon points="20,4 37,35 3,35" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 40 40" class="shape"><polygon points="20,2 38,20 20,38 2,20" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 40 40" class="shape"><circle cx="20" cy="20" r="17" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 40 40" class="shape"><rect x="5" y="5" width="30" height="30" fill="#fff"/></svg>'];
+
+// ====== EFEITOS (fogo de artifício + confetti) ======
+const cv=$('#fx'), cx=cv.getContext('2d'); let parts=[], fxOn=true;
+function rs(){cv.width=innerWidth;cv.height=innerHeight} addEventListener('resize',rs); rs();
+const COLS=['#ffd54a','#ff4fa3','#4fe3ff','#9dff6a','#ff8a3d','#c88bff'];
+function burst(x,y,n=60){const col=COLS[Math.random()*COLS.length|0];for(let i=0;i<n;i++){const a=Math.random()*6.28,s=2+Math.random()*4;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60+Math.random()*30,c:col,r:2+Math.random()*2})}}
+function confetti(n=150){for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,l:400,c:COLS[Math.random()*COLS.length|0],r:4,conf:1,rot:Math.random()*6})}
+let lastB=0;
+function loop(t){cx.clearRect(0,0,cv.width,cv.height);
+ if(fxOn && IS_TV && t-lastB>1400){lastB=t;burst(Math.random()*cv.width,Math.random()*cv.height*.45+30,50)}
+ parts=parts.filter(p=>p.l>0&&p.y<cv.height+30);
+ for(const p of parts){p.l--;p.x+=p.vx;p.y+=p.vy;if(p.conf){p.rot+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-5,-2.5,10,5);cx.restore()}else{p.vy+=.05;p.vx*=.985;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();cx.globalAlpha=1}}
+ requestAnimationFrame(loop)}
+// ====== SONS (WebAudio) ======
+let AC=null; const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function tone(f,d,type='sine',v=.2,at=0){try{const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime+at);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+at+d);o.connect(g).connect(a.destination);o.start(a.currentTime+at);o.stop(a.currentTime+at+d)}catch(e){}}
+const sfx={cheer(){[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.25,i*.09))},fail(){tone(220,.5,'sawtooth',.15);tone(160,.7,'sawtooth',.15,.25)},tick(){tone(880,.05,'square',.05)},join(){tone(660,.12,'triangle',.2);tone(990,.15,'triangle',.2,.1)}};
+
+const params=new URLSearchParams(location.search);
+const IS_TV=!params.get('sala');
+requestAnimationFrame(loop);
+
+// =====================================================================
+// TV / ANFITRIÃO
+// =====================================================================
+if(IS_TV){
+ let S = load() || {phase:'home'};
+ let peer=null, conns={}, timerI=null, audioEl=null;
+ function save(){try{localStorage.setItem('qf_host',JSON.stringify(S))}catch(e){}}
+ function load(){try{const s=JSON.parse(localStorage.getItem('qf_host'));return s&&s.code?s:null}catch(e){return null}}
+ const shotsCfg=()=>S.cfg||(S.cfg={n:3,extra:2});
+
+ function startPeer(){
+  peer=new Peer(PFX+S.code);
+  peer.on('open',()=>{S.online=true;render()});
+  peer.on('error',e=>{ if(e.type==='unavailable-id'){S.code=newCode();save();peer.destroy();startPeer()} else {S.err=e.type;render()} });
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('connection',c=>{
+   c.on('data',m=>onMsg(c,m));
+   c.on('close',()=>{for(const k in conns)if(conns[k]===c)delete conns[k]});
+  });
+ }
+ function newCode(){return String(Math.floor(1000+Math.random()*9000))}
+ function joinUrl(){return location.origin+location.pathname+'?sala='+S.code}
+
+ function onMsg(c,m){
+  if(!m||!m.t)return;
+  if(m.t==='join'){
+   const id=String(m.id).slice(0,40); conns[id]=c;
+   let p=S.players[id];
+   if(!p){p=S.players[id]={id,name:String(m.name||'Convidado').slice(0,20),av:PEOPLE[m.av]?m.av:'',score:0,wrong:0,ans:{}};sfx.join();
+    if(S.phase!=='lobby'){p.wrong+=S.qi>=0?countPast():0}}
+   else {p.name=String(m.name||p.name).slice(0,20); if(PEOPLE[m.av])p.av=m.av}
+   save(); render(); sendTo(id);
+  }
+  if(m.t==='answer'){
+   const p=S.players[m.id]; if(!p||S.phase!=='question'||!S.qStart)return;
+   const key=S.qi; if(p.ans[key]!=null)return;
+   const opt=m.opt|0; const el=(Date.now()-S.qStart)/1000;
+   if(el>TIME+1)return;
+   const q=Q[S.order[S.qi]]; const ok=opt===q.c;
+   const pts=ok?Math.round(1000*(1-Math.min(el,TIME)/TIME/2)):0;
+   p.ans[key]={opt,ok,pts}; save();
+   sendTo(m.id); render();
+   if(Object.values(S.players).every(pp=>pp.ans[key]!=null)) setTimeout(reveal,600);
+  }
+ }
+ function countPast(){return S.qi} // quem entra a meio conta como errado nas anteriores
+ function ranking(){return Object.values(S.players).sort((a,b)=>b.score-a.score)}
+ function shotsOf(p,rk){const c=shotsCfg();let s=Math.floor(p.wrong/c.n);if(rk.length>1&&rk[rk.length-1].id===p.id)s+=c.extra;return s}
+ function pubState(id){
+  const p=S.players[id]; const rk=ranking(); const pos=rk.findIndex(x=>x.id===id)+1;
+  const base={t:'state',phase:S.phase,pos,total:rk.length,me:p?{name:p.name,av:p.av,score:p.score,wrong:p.wrong}:null};
+  if(S.phase==='question'||S.phase==='reveal'||S.phase==='board'){
+   const q=Q[S.order[S.qi]]; base.q={n:S.qi+1,of:S.order.length,text:q.text,opts:q.opts};
+   base.answered=p&&p.ans[S.qi]!=null; base.open=S.phase==='question'&&!!S.qStart;
+   if(S.phase!=='question'){base.correct=q.c; base.mine=p?p.ans[S.qi]||null:null}
+  }
+  if(S.phase==='final'&&p)base.shots=shotsOf(p,rk);
+  return base;
+ }
+ function sendTo(id){const c=conns[id];if(c&&c.open)try{c.send(pubState(id))}catch(e){}}
+ function broadcast(){for(const id in conns)sendTo(id)}
+
+ function create(part){
+  const r=(a,b)=>[...Array(b-a).keys()].map(i=>i+a);
+  const P1=[...r(0,17),34,35], P2=[...r(17,34),36,37], extra=r(38,Q.length);
+  const order=part===1?P1:part===2?[...P2,...extra]:[...r(0,Q.length)];
+  const keep=S.players||{};
+  for(const k in keep){keep[k].score=0;keep[k].wrong=0;keep[k].ans={}}
+  S={phase:'lobby',code:S.code||newCode(),players:keep,order,qi:-1,part,cfg:S.cfg};
+  save(); if(!peer)startPeer(); render();
+ }
+ function startQ(i){
+  S.qi=i;S.phase='question';S.qStart=0;save();render();broadcast();
+  const q=Q[S.order[i]];
+  let started=false; const go=()=>{if(started)return;started=true;S.qStart=Date.now();save();render();broadcast();runTimer()};
+  try{audioEl&&audioEl.pause()}catch(e){}
+  if(q.audio){audioEl=new Audio(q.audio);audioEl.onended=go;audioEl.onerror=()=>speak(q.text,go);audioEl.play().catch(()=>speak(q.text,go))}
+  else speak(q.text,go);
+  setTimeout(go,9000);
+ }
+ function speak(t,cb){try{const u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';u.onend=cb;speechSynthesis.speak(u)}catch(e){cb()}}
+ function runTimer(){clearInterval(timerI);timerI=setInterval(()=>{const left=TIME-(Date.now()-S.qStart)/1000;const b=$('#tbar');if(b)b.style.width=Math.max(0,left/TIME*100)+'%';const n=$('#tnum');if(n)n.textContent=Math.max(0,Math.ceil(left));if(left<=5&&left>0)sfx.tick();if(left<=0){clearInterval(timerI);reveal()}},1000)}
+ function reveal(){
+  if(S.phase!=='question')return; clearInterval(timerI);
+  const q=Q[S.order[S.qi]]; S.gain={};
+  for(const p of Object.values(S.players)){const a=p.ans[S.qi];if(a&&a.ok){p.score+=a.pts;S.gain[p.id]=a.pts}else p.wrong++}
+  S.phase='reveal';save();render();broadcast();
+  const any=Object.values(S.players).some(p=>p.ans[S.qi]&&p.ans[S.qi].ok); any?sfx.cheer():sfx.fail();
+  confetti(80);
+ }
+ function next(){
+  if(S.phase==='reveal'){S.phase='board';save();render();broadcast();return}
+  if(S.qi+1<S.order.length)startQ(S.qi+1); else {S.phase='final';save();render();broadcast();confetti(300);sfx.cheer()}
+ }
+
+ function tileHTML(opt,i,q,show){
+  const ps=peopleOf(opt);const cnt=show?Object.values(S.players).filter(p=>p.ans[S.qi]&&p.ans[S.qi].opt===i).length:null;
+  const cls=show?(i===q.c?'ok':'dim'):'';
+  return `<div class="tile c${i} ${cls}"><div class="pics">${ps.length?ps.map(k=>`<img src="${avUrl(k)}" alt="">`).join(''):`<div style="flex:1;display:grid;place-items:center;font-size:44px">✨</div>`}</div>${SHAPES[i]}<div class="lbl">${esc(label(opt))}</div>${show?`<div class="cnt">${cnt}</div>`:''}</div>`;
+ }
+ function render(){
+  fxOn = S.phase==='home'||S.phase==='lobby'||S.phase==='final';
+  const pl=Object.values(S.players||{});
+  if(S.phase==='home'){
+   app.innerHTML=`<div class="center"><h1 class="title" style="font-size:clamp(60px,10vw,140px);margin:0">QUEM FOI?</h1>
+   <div style="font-size:30px;font-weight:800">🥂 Aleijadinhos da cabeça · Passagem de Ano 2027 🎆</div>
+   <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:20px">
+   <button class="btn" data-p="1">Parte 1 (19)</button><button class="btn" data-p="2">Parte 2 (19)</button><button class="btn" data-p="0">Jogo inteiro (${Q.length})</button></div>
+   <div class="hint">Abre isto no portátil ligado à TV e põe em ecrã inteiro (F11).</div></div>`;
+   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ac();create(+b.dataset.p)});
+   return;
+  }
+  if(S.phase==='lobby'){
+   app.innerHTML=`<h1 class="title" style="font-size:72px;margin:20px 0 0">QUEM FOI?</h1>
+   <div class="lobby"><div class="qrbox"><div id="qr"></div><div style="margin-top:10px;font-size:22px">Lê o código e entra!</div><div style="font-size:16px;margin-top:4px">Sala <b style="font-size:30px">${S.code}</b></div></div>
+   <div><div style="font-size:28px;font-weight:900;margin-bottom:16px">${pl.length} ${pl.length===1?'jogador':'jogadores'} ${S.online?'':' · a ligar…'} ${S.err?'· erro: '+esc(S.err):''}</div>
+   <div class="players">${pl.map(p=>`<div class="pl pop">${p.av?`<img class="av" style="width:96px;height:96px" src="${avUrl(p.av)}">`:`<div class="ini">${esc(p.name[0]||'?')}</div>`}<span>${esc(p.name)}</span></div>`).join('')}</div>
+   <div style="margin-top:28px;display:flex;gap:14px;justify-content:center"><button class="btn" id="go" ${pl.length?'':'disabled style="opacity:.5"'}>Começar 🚀</button><button class="btn sec" id="back">Voltar</button></div></div></div>`;
+   try{new QRCode($('#qr'),{text:joinUrl(),width:300,height:300,colorDark:'#2a0b5e'})}catch(e){$('#qr').textContent=joinUrl()}
+   $('#go').onclick=()=>{ac();startQ(0)}; $('#back').onclick=()=>{S.phase='home';save();render()};
+   return;
+  }
+  const q=S.qi>=0?Q[S.order[S.qi]]:null;
+  if(S.phase==='question'){
+   const n=pl.filter(p=>p.ans[S.qi]!=null).length;
+   app.innerHTML=`<div class="tvtop"><span>Pergunta ${S.qi+1} de ${S.order.length}</span><span id="tnum" style="font-size:44px;color:var(--gold)">${S.qStart?TIME:'🔊'}</span><span>${n} de ${pl.length} responderam</span></div>
+   <div class="qtext">${esc(q.text)}</div><div class="bar"><i id="tbar" style="width:${S.qStart?100:0}%"></i></div>
+   <div class="grid">${q.opts.map((o,i)=>tileHTML(o,i,q,false)).join('')}</div>
+   <div style="position:fixed;right:18px;bottom:14px;display:flex;gap:10px"><button class="btn sec" id="rep">🔊 Ouvir outra vez</button><button class="btn sec" id="skip">Revelar já</button></div>`;
+   $('#rep').onclick=()=>{try{if(q.audio){const a=new Audio(q.audio);a.play()}else speak(q.text,()=>{})}catch(e){}};
+   $('#skip').onclick=()=>{if(!S.qStart){S.qStart=Date.now()}reveal()};
+   if(S.qStart&&!timerI)runTimer();
+   return;
+  }
+  if(S.phase==='reveal'){
+   const okN=pl.filter(p=>p.ans[S.qi]&&p.ans[S.qi].ok).length;
+   app.innerHTML=`<div class="tvtop"><span>Pergunta ${S.qi+1} de ${S.order.length}</span><span style="color:var(--gold)">Foi ${esc(label(q.opts[q.c]))}! 🎉</span><span>${okN} acertaram</span></div>
+   <div class="qtext">${esc(q.text)}</div>
+   <div class="grid">${q.opts.map((o,i)=>tileHTML(o,i,q,true)).join('')}</div>
+   <div style="position:fixed;right:18px;bottom:14px"><button class="btn" id="nx">Placar ➜</button></div>`;
+   $('#nx').onclick=next; return;
+  }
+  if(S.phase==='board'){
+   const rk=ranking();
+   app.innerHTML=`<div class="center"><h2 class="title" style="font-size:60px;margin:0">Placar</h2><div class="rank">${rk.slice(0,10).map((p,i)=>`<div class="row pop" style="animation-delay:${i*.07}s"><span class="pos">${i+1}</span>${p.av?`<img class="av" style="width:56px;height:56px;border-width:3px" src="${avUrl(p.av)}">`:''}<span class="nm">${esc(p.name)}</span>${S.gain[p.id]?`<span class="gain">+${S.gain[p.id]}</span>`:`<span class="gain" style="color:#ff8a9a">🥃</span>`}<span>${p.score}</span></div>`).join('')}</div>
+   <button class="btn" id="nx">${S.qi+1<S.order.length?'Próxima pergunta ➜':'Ver resultados 🏆'}</button></div>`;
+   $('#nx').onclick=next; return;
+  }
+  if(S.phase==='final'){
+   const rk=ranking(),c=shotsCfg(); const top=[rk[1],rk[0],rk[2]];const hs=[200,260,150];
+   app.innerHTML=`<div class="center" style="gap:26px"><h2 class="title" style="font-size:64px;margin:0">🏆 Resultados 🏆</h2>
+   <div class="podium">${top.map((p,i)=>p?`<div class="pod pop">${p.av?`<img class="av" style="width:110px;height:110px" src="${avUrl(p.av)}">`:''}<span>${esc(p.name)}</span><span style="color:var(--gold)">${p.score}</span><div class="blk" style="height:${hs[i]}px">${[2,1,3][i]}</div></div>`:'').join('')}</div>
+   <h2 class="title" style="font-size:48px;margin:10px 0 0">Distribuição de shots 🥃</h2>
+   <div class="ctrl">1 shot por cada <button id="nm">−</button><b style="font-size:30px">${c.n}</b><button id="np">+</button> erradas &nbsp;·&nbsp; último lugar +<button id="em">−</button><b style="font-size:30px">${c.extra}</b><button id="ep">+</button></div>
+   <div class="shots">${rk.map((p,i)=>{const s=shotsOf(p,rk);return `<div class="shot">${p.av?`<img class="av" style="width:54px;height:54px;border-width:3px" src="${avUrl(p.av)}">`:''}<span style="flex:1">${esc(p.name)}<br><span class="small">${p.wrong} erradas</span></span><span style="font-size:26px">${s?('🥃'.repeat(Math.min(s,8))+(s>8?'+':'')):'😇'} ${s}</span></div>`}).join('')}</div>
+   <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="btn" id="again">Jogar outra parte</button><button class="btn sec" id="reset">Novo jogo (limpar jogadores)</button></div></div>`;
+   const upd=()=>{save();render();broadcast()};
+   $('#nm').onclick=()=>{c.n=Math.max(1,c.n-1);upd()};$('#np').onclick=()=>{c.n++;upd()};$('#em').onclick=()=>{c.extra=Math.max(0,c.extra-1);upd()};$('#ep').onclick=()=>{c.extra++;upd()};
+   $('#again').onclick=()=>{S.phase='home';save();render()};
+   $('#reset').onclick=()=>{S={phase:'home',code:S.code,players:{},cfg:S.cfg};save();render()};
+  }
+ }
+ if(S.code&&S.phase!=='home'){startPeer(); if(S.phase==='question'&&!S.qStart){S.qStart=Date.now()}}
+ render();
+}
+
+// =====================================================================
+// TELEMÓVEL / JOGADOR
+// =====================================================================
+else {
+ const code=params.get('sala');
+ let me; try{me=JSON.parse(localStorage.getItem('qf_me')||'null')}catch(e){}
+ if(!me||!me.id)me={id:Math.random().toString(36).slice(2)+Date.now().toString(36),name:'',av:''};
+ const saveMe=()=>{try{localStorage.setItem('qf_me',JSON.stringify(me))}catch(e){}};
+ let peer=null,conn=null,st=null,joined=false,lastKey='';
+ function connect(){
+  if(!peer||peer.destroyed){peer=new Peer();peer.on('open',()=>open());peer.on('error',e=>{status('A tentar ligar… ('+e.type+')');setTimeout(retry,2500)});peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}})}
+  else open();
+ }
+ function open(){
+  conn=peer.connect(PFX+code,{reliable:true});
+  conn.on('open',()=>{conn.send({t:'join',id:me.id,name:me.name,av:me.av})});
+  conn.on('data',m=>{if(m&&m.t==='state'){st=m;render()}});
+  conn.on('close',()=>{status('Ligação perdida. A voltar a ligar…');setTimeout(retry,1500)});
+ }
+ function retry(){if(conn&&conn.open)return;connect()}
+ function status(t){const s=$('#stat');if(s)s.textContent=t}
+ function vib(){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+
+ function form(){
+  app.innerHTML=`<div class="center ph"><h1 class="title" style="font-size:48px;margin:0">QUEM FOI?</h1><div style="font-weight:800">Sala ${esc(code)}</div>
+  <div style="font-weight:800">Quem és tu?</div>
+  <div class="pick">${Object.entries(PEOPLE).map(([k,p])=>`<button data-k="${k}" class="${me.av===k?'sel':''}"><img class="av" src="${avUrl(k)}">${esc(p.n)}</button>`).join('')}</div>
+  <input id="nm" maxlength="20" placeholder="Ou escreve o teu nome" value="${esc(me.name)}">
+  <button class="btn" id="ent">Entrar 🎉</button><div id="stat" class="hint"></div></div>`;
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{me.av=b.dataset.k;me.name=PEOPLE[me.av].n;$('#nm').value=me.name;app.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('sel',x===b));vib()});
+  $('#nm').oninput=e=>{me.name=e.target.value; if(me.av&&PEOPLE[me.av].n!==me.name)me.av=''};
+  $('#ent').onclick=()=>{me.name=(me.name||'').trim();if(!me.name){status('Escreve o teu nome 🙂');return}saveMe();joined=true;status('A ligar à TV…');connect()};
+ }
+ function render(){
+  if(!st){return}
+  const key=st.phase+'|'+(st.q?st.q.n:'')+'|'+st.answered+'|'+st.open+'|'+(st.me&&st.me.score)+'|'+st.pos+'|'+st.shots;
+  if(key===lastKey)return; lastKey=key;
+  const meS=st.me||{};
+  const head=`<div style="display:flex;justify-content:space-between;width:100%;padding:10px 16px;font-weight:800">${meS.av?`<span style="display:flex;align-items:center;gap:8px"><img class="av" style="width:34px;height:34px;border-width:2px" src="${avUrl(meS.av)}">${esc(meS.name)}</span>`:`<span>${esc(meS.name||'')}</span>`}<span>${meS.score||0} pts</span></div>`;
+  if(st.phase==='lobby'||st.phase==='home'){app.innerHTML=head+`<div class="center ph"><div class="big">Estás dentro! 🎉</div><div style="font-size:22px">Olha para a TV 📺</div><div class="hint">O jogo começa quando a Telma carregar em Começar.</div></div>`;return}
+  if(st.phase==='question'){
+   if(st.answered){app.innerHTML=head+`<div class="center ph"><div class="big">Resposta enviada! ⏳</div><div class="hint">Espera pelos outros…</div></div>`;return}
+   app.innerHTML=head+`<div class="small" style="padding:0 16px;text-align:center">${st.q.n}/${st.q.of} · ${esc(st.q.text)}</div>${st.open?'':'<div class="hint" style="text-align:center">🔊 Ouve a pergunta…</div>'}
+   <div class="pgrid">${st.q.opts.map((o,i)=>`<button class="pbtn c${i}" data-i="${i}" ${st.open?'':'disabled style="opacity:.55"'}>${SHAPES[i].replace('class="shape"','')}<div class="mini">${peopleOf(o).map(k=>`<img src="${avUrl(k)}">`).join('')}</div>${esc(label(o))}</button>`).join('')}</div>`;
+   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{vib();try{conn.send({t:'answer',id:me.id,opt:+b.dataset.i})}catch(e){};app.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);b.style.outline='6px solid #fff'});
+   return;
+  }
+  if(st.phase==='reveal'||st.phase==='board'){
+   const m=st.mine; const ok=m&&m.ok;
+   app.innerHTML=head+`<div class="center ph"><div class="res" style="background:${ok?'#26890c':'#e21b3c'}"><div class="big">${ok?'Acertaste! 🎉':(m?'Erraste! 🥃':'Não respondeste! 🥃')}</div>${ok?`<div style="font-size:34px;font-weight:900">+${m.pts}</div>`:''}<div style="margin-top:8px">Era: <b>${esc(label(st.q.opts[st.correct]))}</b></div></div>
+   <div style="font-size:24px;font-weight:900">${st.pos}.º lugar de ${st.total}</div><div class="hint">${meS.score} pontos · ${meS.wrong} erradas</div></div>`;
+   if(ok){confetti(60)}
+   return;
+  }
+  if(st.phase==='final'){
+   app.innerHTML=head+`<div class="center ph"><div class="big">${st.pos===1?'🏆 Ganhaste!':st.pos+'.º lugar'}</div><div style="font-size:22px">${meS.score} pontos · ${meS.wrong} erradas</div>
+   <div class="res" style="background:#ffffff22"><div style="font-size:22px;font-weight:800">Tens de beber</div><div style="font-size:64px;font-weight:900">${st.shots||0} 🥃</div><div>${st.shots?'Saúde! 🥂':'Safaste-te! 😇'}</div></div></div>`;
+   if(st.pos===1)confetti(200);
+  }
+ }
+ if(me.name&&localStorage.getItem('qf_room')===code){joined=true;app.innerHTML=`<div class="center ph"><div class="big">A ligar… 📡</div><div id="stat" class="hint"></div></div>`;connect()} else form();
+ try{localStorage.setItem('qf_room',code)}catch(e){}
+}
+}
+</script>
+</body>
+</html>
