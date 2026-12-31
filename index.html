@@ -97,13 +97,23 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 <body>
 <canvas id="fx"></canvas>
 <div id="app"><div class="center"><h1 class="title" style="font-size:64px">QUEM FOI?</h1><p>A carregar…</p></div></div>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
 // ====== CONFIG ======
 const MEDIA = window.QF_MEDIA || '.';   // onde estão /avatars e /audio
-const PFX = 'aleijadinhos-quemfoi-2027-';
+const PFX = 'aleijadinhos-quemfoi-2027/';
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const bus={cls:[],subs:{},seen:new Set(),onstatus:null,
+ init(){if(this.cls.length||!window.mqtt)return;BROKERS.forEach(u=>{try{const c=mqtt.connect(u,{clientId:'qf_'+Math.random().toString(16).slice(2,12),clean:true,reconnectPeriod:2000,connectTimeout:8000,keepalive:20});
+  c.on('connect',()=>{for(const t in this.subs)c.subscribe(t,{qos:1});this.onstatus&&this.onstatus()});
+  c.on('close',()=>{this.onstatus&&this.onstatus()});c.on('error',()=>{});
+  c.on('message',(t,pl)=>{let m;try{m=JSON.parse(pl.toString())}catch(e){return}if(m&&m._i){if(this.seen.has(m._i))return;this.seen.add(m._i);if(this.seen.size>4000)this.seen=new Set()}const h=this.subs[t];if(h)h(m)});
+  this.cls.push(c)}catch(e){}})},
+ sub(t,h){this.init();this.subs[t]=h;this.cls.forEach(c=>{if(c.connected)c.subscribe(t,{qos:1})})},
+ pub(t,o,q=0){this.init();o._i=Math.random().toString(36).slice(2)+Date.now().toString(36);const str=JSON.stringify(o);this.cls.forEach(c=>{try{c.publish(t,str,{qos:q})}catch(e){}})},
+ up(){return this.cls.some(c=>c.connected)}};
 const TIME = 20;                                   // segundos por pergunta
 const PEOPLE = {
   tiago:{n:'Tiago (T)'}, sofia:{n:'Sofia'}, pedro:{n:'Pedro'}, raquel:{n:'Raquel'}, francisca:{n:'Francisca'},
@@ -275,14 +285,8 @@ if(IS_TV){
  const shotsCfg=()=>S.cfg||(S.cfg={n:3,extra:2});
 
  function startPeer(){
-  peer=new Peer(PFX+S.code);
-  peer.on('open',()=>{S.online=true;render()});
-  peer.on('error',e=>{ if(e.type==='unavailable-id'){S.code=newCode();save();peer.destroy();startPeer()} else {S.err=e.type;render()} });
-  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
-  peer.on('connection',c=>{
-   c.on('data',m=>onMsg(c,m));
-   c.on('close',()=>{for(const k in conns)if(conns[k]===c)delete conns[k]});
-  });
+  peer=true; bus.onstatus=()=>{const o=bus.up();if(o!==S.online){S.online=o;if(S.phase==='lobby')render()}};
+  bus.sub(PFX+S.code+'/up', m=>onMsg(null,m));
  }
  function newCode(){return String(Math.floor(1000+Math.random()*9000))}
  function joinUrl(){return location.origin+location.pathname+'?sala='+S.code}
@@ -290,8 +294,9 @@ if(IS_TV){
  function onMsg(c,m){
   if(!m||!m.t)return;
   if(m.t==='join'){
-   const id=String(m.id).slice(0,40); conns[id]=c;
+   const id=String(m.id).slice(0,40); conns[id]=true;
    let p=S.players[id];
+   if(p&&p.name===String(m.name||p.name).slice(0,20)&&(!PEOPLE[m.av]||p.av===m.av)){sendTo(id);return}
    if(!p){p=S.players[id]={id,name:String(m.name||'Convidado').slice(0,20),av:PEOPLE[m.av]?m.av:'',score:0,wrong:0,ans:{}};sfx.join();
     if(S.phase!=='lobby'){p.wrong+=S.qi>=0?countPast():0}}
    else {p.name=String(m.name||p.name).slice(0,20); if(PEOPLE[m.av])p.av=m.av}
@@ -331,8 +336,8 @@ if(IS_TV){
   if(S.phase==='challenge'&&S.ch)base.opt=S.ch.opt[id]==null?null:S.ch.opt[id];
   return base;
  }
- function sendTo(id){const c=conns[id];if(c&&c.open)try{c.send(pubState(id))}catch(e){}}
- function broadcast(){for(const id in conns)sendTo(id)}
+ function sendTo(id){if(!S.code||!S.players||!S.players[id])return;try{bus.pub(PFX+S.code+'/p/'+id,pubState(id))}catch(e){}}
+ function broadcast(){for(const id in (S.players||{}))sendTo(id)}
 
  function create(part){
   const r=(a,b)=>[...Array(b-a).keys()].map(i=>i+a);
@@ -523,17 +528,16 @@ else {
  if(!me||!me.id)me={id:Math.random().toString(36).slice(2)+Date.now().toString(36),name:'',av:''};
  const saveMe=()=>{try{localStorage.setItem('qf_me',JSON.stringify(me))}catch(e){}};
  let peer=null,conn=null,st=null,joined=false,lastKey='';
+ const UP=PFX+code+'/up'; let lastState=0, hb=null;
+ conn={send:o=>bus.pub(UP,o,1),open:true};
+ function sendJoin(){bus.pub(UP,{t:'join',id:me.id,name:me.name,av:me.av},1)}
  function connect(){
-  if(!peer||peer.destroyed){peer=new Peer();peer.on('open',()=>open());peer.on('error',e=>{status('A tentar ligar… ('+e.type+')');setTimeout(retry,2500)});peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}})}
-  else open();
+  bus.onstatus=()=>{if(!bus.up())status('A voltar a ligar…');else if(!st)status('A ligar à TV…')};
+  bus.sub(PFX+code+'/p/'+me.id, m=>{if(m&&m.t==='state'){lastState=Date.now();st=m;render()}});
+  sendJoin(); clearInterval(hb);
+  hb=setInterval(()=>{if(!st||Date.now()-lastState>15000)sendJoin()},4000);
+  setTimeout(()=>{if(!st)status('Ainda a ligar… confirma que a TV está na sala '+code)},15000);
  }
- function open(){
-  conn=peer.connect(PFX+code,{reliable:true});
-  conn.on('open',()=>{conn.send({t:'join',id:me.id,name:me.name,av:me.av})});
-  conn.on('data',m=>{if(m&&m.t==='state'){st=m;render()}});
-  conn.on('close',()=>{status('Ligação perdida. A voltar a ligar…');setTimeout(retry,1500)});
- }
- function retry(){if(conn&&conn.open)return;connect()}
  function status(t){const s=$('#stat');if(s)s.textContent=t}
  function vib(){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
 
