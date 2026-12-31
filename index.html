@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Quem Foi? Aleijadinhos 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#0b0630;--bg2:#2a0b5e;--gold:#ffcf3a;--red:#e21b3c;--blue:#1368ce;--yel:#d89e00;--grn:#26890c}
+:root{--bg1:#23103F;--bg2:#2d1452;--gold:#FFC526;--pink:#E0286F;--blu:#1F5BD8;--red:#e21b3c;--blue:#1368ce;--yel:#d89e00;--grn:#26890c}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{font-family:Montserrat,Arial,sans-serif;color:#fff;background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#4a1170);background-attachment:fixed;overflow-x:hidden}
+body{font-family:Outfit,Montserrat,Arial,sans-serif;color:#fff;background:linear-gradient(160deg,#23103F,#2d1452 60%,#3d1664);background-attachment:fixed;overflow-x:hidden}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:0}
 #app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
 #app.fit{height:100vh;overflow:hidden}
@@ -18,7 +18,11 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 .btn{background:var(--gold);color:#2a0b5e;font-weight:900;font-size:22px;padding:16px 30px;box-shadow:0 6px 0 #b8860b}
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b8860b}
 .btn.sec{background:#ffffff22;color:#fff;box-shadow:none;font-size:18px;padding:12px 20px}
-.title{font-weight:900;letter-spacing:1px;text-align:center;background:linear-gradient(#fff4b0,#ffcf3a 50%,#c78a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ffcf3a88)}
+.title{font-family:'Bagel Fat One','Arial Black',sans-serif;font-weight:400;letter-spacing:0;text-align:center;color:#FFC526;text-shadow:5px 5px 0 #E0286F}
+.flyer{background:#FFC526;color:#23103F;border-radius:28px;padding:22px 34px 8px;box-shadow:0 10px 0 #E0286F;text-align:left;max-width:min(1100px,94vw)}
+.flyer h1{margin:0;font-family:'Bagel Fat One','Arial Black',sans-serif;font-weight:400;line-height:.95;display:flex;flex-direction:column}
+.rais{display:block;width:100%;height:auto}
+.raisband{background:#FFC526;border-radius:22px;padding:4px 10px;max-width:min(760px,90vw);margin:0 auto}
 .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
 .av{border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid var(--gold);background:#fff2}
 .pop{animation:pop .4s ease-out}
@@ -67,7 +71,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 .row .gain{color:#7dff8a;font-size:20px}
 .podium{display:flex;align-items:flex-end;gap:24px;justify-content:center}
 .pod{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:900;font-size:24px}
-.pod .blk{width:170px;border-radius:16px 16px 0 0;display:grid;place-items:center;font-size:56px;background:linear-gradient(#ffcf3a,#c78a00);color:#2a0b5e}
+.pod .blk{width:170px;border-radius:16px 16px 0 0;display:grid;place-items:center;font-size:56px;font-family:'Bagel Fat One',sans-serif;background:#FFC526;color:#23103F;box-shadow:inset 0 -8px 0 #E0286F}
 .shots{width:min(1000px,94vw);display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .shot{background:#ffffff18;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;text-align:left}
 .ctrl{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:20px;align-items:center}
@@ -196,7 +200,17 @@ const SHAPES = [
 // ====== EFEITOS (fogo de artifício + confetti) ======
 const cv=$('#fx'), cx=cv.getContext('2d'); let parts=[], fxOn=true;
 function rs(){cv.width=innerWidth;cv.height=innerHeight} addEventListener('resize',rs); rs();
-const COLS=['#ffd54a','#ff4fa3','#4fe3ff','#9dff6a','#ff8a3d','#c88bff'];
+const COLS=['#FFC526','#E0286F','#1F5BD8','#FF8DB8','#FFFFFF','#6B2C91'];
+const RAISINS=`<svg class="rais" viewBox="0 0 1080 270" role="img" aria-label="As passas Aleijadinhos, Catarinas e Tiagos">
+<g stroke="#23103F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M125 215l-14 48h-18M165 215l16 48h20M78 150l-34-34M210 150l30 22"/><path d="M335 218l-8 45h-18M372 218l18 45h20M288 160l-30 26M418 162l24 26"/><path d="M530 212l-20 51h-18M570 212l12 51h20M478 145l-28-38M622 145l28-38"/><path d="M738 218l-10 45h-18M775 218l20 45h18M690 158l-32 20M822 158l30-38"/><path d="M940 213l-16 50h-18M980 213l14 50h20M892 148l-34-30M1026 150l24 26"/></g>
+<g fill="#6B2C91" stroke="#23103F" stroke-width="7" stroke-linejoin="round"><path d="M78 150c-4-44 26-80 66-80s72 34 68 78c-3 44-30 74-68 74s-62-28-66-72z"/><path d="M288 160c-2-42 28-72 66-72s66 32 64 72c-2 38-28 64-65 64s-63-26-65-64z"/><path d="M478 146c-4-46 30-82 72-82s76 36 72 82c-3 44-32 74-72 74s-69-30-72-74z"/><path d="M690 158c-2-40 28-72 66-72s68 32 66 72c-2 40-29 66-66 66s-64-26-66-66z"/><path d="M892 148c-4-44 28-80 68-80s70 36 66 82c-3 42-30 72-67 72s-64-30-67-74z"/></g>
+<g fill="none" stroke="#23103F" stroke-width="5" stroke-linecap="round" opacity="0.55"><path d="M94 176q8 14 20 20M194 118q6 10 5 24M304 188q8 12 18 16M402 136q5 10 3 20M496 180q8 14 20 20M604 116q6 10 5 22M706 188q8 12 18 16M806 134q5 10 3 20M908 180q8 14 20 20M1008 118q6 10 5 22"/></g>
+<g stroke="#23103F" stroke-width="6" stroke-linejoin="round"><path d="M322 94l36-76 30 74z" fill="#E0286F"/><circle cx="358" cy="17" r="10" fill="#FFFFFF"/><path d="M516 72l30-68 38 66z" fill="#FFFFFF"/><path d="M724 92l26-76 38 74z" fill="#E0286F"/><circle cx="750" cy="15" r="10" fill="#FFFFFF"/><path d="M930 76l36-70 26 72z" fill="#2F6BEB"/><g transform="rotate(-28 122 84)"><rect x="84" y="70" width="78" height="28" rx="14" fill="#FFE3C2"/><rect x="110" y="70" width="26" height="28" fill="#FFFFFF"/></g></g>
+<g fill="#FFFFFF" stroke="#23103F" stroke-width="5"><circle cx="126" cy="126" r="15"/><circle cx="168" cy="126" r="18"/><circle cx="336" cy="134" r="15"/><circle cx="374" cy="134" r="15"/><circle cx="530" cy="118" r="18"/><circle cx="574" cy="118" r="14"/><circle cx="738" cy="132" r="15"/><circle cx="776" cy="132" r="15"/><circle cx="940" cy="120" r="15"/><circle cx="982" cy="120" r="18"/></g>
+<g fill="#23103F"><circle cx="130" cy="128" r="6"/><circle cx="164" cy="122" r="6"/><circle cx="341" cy="135" r="6"/><circle cx="379" cy="135" r="6"/><circle cx="535" cy="122" r="6"/><circle cx="578" cy="116" r="6"/><circle cx="743" cy="133" r="6"/><circle cx="781" cy="133" r="6"/><circle cx="945" cy="124" r="6"/><circle cx="987" cy="116" r="6"/></g>
+<path d="M855 98c-34-22-32-52-12-53 7 0 11 5 12 10 1-5 5-10 12-10 20 1 22 31-12 53z" fill="#E0286F" stroke="#23103F" stroke-width="6" stroke-linejoin="round"/>
+<g stroke="#23103F" stroke-width="5" fill="#FFFFFF"><rect x="60" y="160" width="172" height="44" rx="8" transform="rotate(-4 146 182)"/><rect x="288" y="166" width="130" height="42" rx="8" transform="rotate(3 353 187)"/><rect x="496" y="156" width="108" height="42" rx="8" transform="rotate(-3 550 177)"/><rect x="691" y="165" width="130" height="42" rx="8" transform="rotate(-3 756 186)"/><rect x="906" y="158" width="108" height="42" rx="8" transform="rotate(4 960 179)"/></g>
+<g font-family="Outfit, sans-serif" font-weight="700" font-size="25" fill="#23103F" text-anchor="middle"><text x="146" y="191" transform="rotate(-4 146 182)">Aleijadinhos</text><text x="353" y="196" transform="rotate(3 353 187)">Catarina</text><text x="550" y="186" transform="rotate(-3 550 177)">Tiago</text><text x="756" y="195" transform="rotate(-3 756 186)">Catarina</text><text x="960" y="188" transform="rotate(4 960 179)">Tiago</text></g></svg>`;
 function burst(x,y,n=60){const col=COLS[Math.random()*COLS.length|0];for(let i=0;i<n;i++){const a=Math.random()*6.28,s=2+Math.random()*4;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60+Math.random()*30,c:col,r:2+Math.random()*2})}}
 function confetti(n=150){for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,l:400,c:COLS[Math.random()*COLS.length|0],r:4,conf:1,rot:Math.random()*6})}
 let lastB=0;
@@ -298,6 +312,9 @@ if(IS_TV){
  }
  function countPast(){return S.qi} // quem entra a meio conta como errado nas anteriores
  function ranking(){return Object.values(S.players).sort((a,b)=>b.score-a.score)}
+ function goInstax(){clearInterval(window._cht);try{CHM.pause()}catch(e){};S.ix={teams:[],votes:{},start:0,dur:60,win:null};S.phase='instax';save();render();broadcast();confetti(150);try{new Audio(MEDIA+'/instax.mp3').play()}catch(e){}}
+ function goChallenge(){S.ch={dur:60,start:0,cnt:{},opt:{},win:null};S.phase='challenge';save();if(!peer&&S.code)startPeer();render();broadcast();confetti(200);try{new Audio(MEDIA+'/lastchallenge.mp3').play()}catch(e){}}
+ function roster(){const pl=Object.values(S.players||{});return pl.length?ranking():Object.entries(PEOPLE).map(([k,p])=>({id:'x_'+k,name:p.n,av:k}))}
  function top3(){const rk=ranking().filter(p=>p.score>0).slice(0,3);if(!rk.length)return'';return `<div class="mini3">${rk.map((p,i)=>`<div>${p.av?`<img src="${avUrl(p.av)}">`:''}${['🥇','🥈','🥉'][i]} ${esc(p.name)}</div>`).join('')}</div>`}
  function toast(){const old=$('#toast');if(old)old.remove();const d=document.createElement('div');d.id='toast';d.className='toast';d.innerHTML=jokeHTML(nextJoke());document.body.appendChild(d);setTimeout(()=>d.remove(),6500)}
  function shotsOf(p,rk){const c=shotsCfg();let s=Math.floor(p.wrong/c.n);if(rk.length>1&&rk[rk.length-1].id===p.id)s+=c.extra;return s}
@@ -310,6 +327,7 @@ if(IS_TV){
    if(S.phase!=='question'){base.correct=q.c; base.mine=p?p.ans[S.qi]||null:null}
   }
   if(S.phase==='final'&&p)base.shots=shotsOf(p,rk);
+  if(S.phase==='instax'&&S.ix&&p){const t=S.ix.teams.find(t=>t.some(x=>x.name===p.name));base.team=t?t.map(x=>x.name).join(' & '):''}
   if(S.phase==='challenge'&&S.ch)base.opt=S.ch.opt[id]==null?null:S.ch.opt[id];
   return base;
  }
@@ -357,24 +375,28 @@ if(IS_TV){
  }
  function render(){
   fxOn = S.phase==='home'||S.phase==='lobby'||S.phase==='final';
-  if(S.phase!=='challenge'){try{CHM.pause()}catch(e){}}
-  music(S.phase==='home'?'off':S.phase==='question'?'low':S.phase==='challenge'?'off':'bg');
+  if(S.phase!=='challenge'&&!(S.phase==='instax'&&S.ix&&S.ix.start)){try{CHM.pause()}catch(e){}}
+  music(S.phase==='home'?'off':S.phase==='question'?'low':(S.phase==='challenge'||(S.phase==='instax'&&S.ix&&S.ix.start))?'off':'bg');
   if(!$('#mus')){const b=document.createElement('button');b.id='mus';b.className='mus';document.body.appendChild(b);b.onclick=()=>{musicOn=!musicOn;b.textContent=musicOn?'🎵':'🔇';render()}}
   $('#mus').textContent=musicOn?'🎵':'🔇';
   clearInterval(window._lj);
   app.classList.toggle('fit', S.phase==='question'||S.phase==='reveal');
   const pl=Object.values(S.players||{});
   if(S.phase==='home'){
-   app.innerHTML=`<div class="center"><h1 class="title" style="font-size:clamp(60px,10vw,140px);margin:0">QUEM FOI?</h1>
-   <div style="font-size:30px;font-weight:800">🥂 Aleijadinhos da cabeça · Passagem de Ano 2027 🎆</div>
+   app.innerHTML=`<div class="center" style="gap:18px"><div class="flyer pop"><div style="display:flex;justify-content:space-between;font-size:24px;font-weight:700;gap:30px"><span>Passagem de ano 2026/27</span><span>Quinta, 31 de dezembro</span></div>
+   <h1><span style="font-size:clamp(44px,6vw,92px)">Aleijadinhos,</span><span style="font-size:clamp(48px,6.4vw,100px);color:#B8124F">Catarinas</span><span style="font-size:clamp(48px,6.4vw,100px);color:#1748B5">e Tiagos</span></h1>
+   <div style="font-size:24px;font-weight:600;margin-top:6px">Doze passas, zero juízo e ninguém fica para trás.</div>${RAISINS}</div>
+   <h1 class="title" style="font-size:clamp(54px,8vw,110px);margin:0">QUEM FOI?</h1>
    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:20px">
    <button class="btn" data-p="1">Parte 1 (35)</button><button class="btn" data-p="2">Parte 2 (35)</button><button class="btn" data-p="0">Jogo inteiro (${Q.length})</button></div>
+   <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center"><button class="btn" id="hlc" style="background:#ff2d95;color:#fff;box-shadow:0 6px 0 #a3125c">🔥 Last Challenge</button><button class="btn" id="hix" style="background:#7b2ff7;color:#fff;box-shadow:0 6px 0 #4b1a9a">📸 Concurso Instax</button></div>
    <div class="hint">Abre isto no portátil ligado à TV e põe em ecrã inteiro (F11).</div></div>`;
    app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ac();create(+b.dataset.p)});
+   $('#hlc').onclick=()=>{ac();S.code=S.code||newCode();S.players=S.players||{};goChallenge()};$('#hix').onclick=()=>{ac();S.code=S.code||newCode();S.players=S.players||{};if(!peer)startPeer();goInstax()};
    return;
   }
   if(S.phase==='lobby'){
-   app.innerHTML=`<h1 class="title" style="font-size:72px;margin:20px 0 0">QUEM FOI?</h1>
+   app.innerHTML=`<h1 class="title" style="font-size:72px;margin:20px 0 0">QUEM FOI?</h1><div style="text-align:center;font-weight:800;font-size:22px;color:#FF8DB8;margin-top:6px">Aleijadinhos, Catarinas e Tiagos · Passagem de ano 2026/27</div>
    <div class="lobby"><div class="qrbox"><div id="qr"></div><div style="margin-top:10px;font-size:22px">Lê o código e entra!</div><div style="font-size:16px;margin-top:4px">Sala <b style="font-size:30px">${S.code}</b></div></div>
    <div><div style="font-size:28px;font-weight:900;margin-bottom:16px">${pl.length} ${pl.length===1?'jogador':'jogadores'} ${S.online?'':' · a ligar…'} ${S.err?'· erro: '+esc(S.err):''}</div>
    <div class="players">${pl.map(p=>`<div class="pl pop">${p.av?`<img class="av" style="width:96px;height:96px" src="${avUrl(p.av)}">`:`<div class="ini">${esc(p.name[0]||'?')}</div>`}<span>${esc(p.name)}</span></div>`).join('')}</div>
@@ -412,14 +434,45 @@ if(IS_TV){
    <button class="btn" id="nx">${S.qi+1<S.order.length?'Próxima pergunta ➜':'Ver resultados 🏆'}</button></div>`;
    $('#nx').onclick=next; return;
   }
+  if(S.phase==='instax'){
+   const ix=S.ix; const fmt=t=>{t=Math.ceil(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+   const left=ix.start?Math.max(0,ix.dur-(Date.now()-ix.start)/1000):ix.dur;
+   const tm=t=>t.map(p=>`${p.av?`<img src="${avUrl(p.av)}">`:''}`).join('');
+   const tn=t=>t.map(p=>esc(p.name)).join(' & ');
+   if(ix.win!==null){const t=ix.teams[ix.win];
+    app.innerHTML=`<div class="chbg" style="background-image:url(${MEDIA}/instax.webp)"></div><div class="center"><h1 class="title" style="font-size:76px;margin:0">📸 FOTO VENCEDORA! 📸</h1>
+    ${t?`<div class="chp"><div class="c on" style="padding:20px 30px">${t.map(p=>p.av?`<img class="pop" style="width:180px;height:180px" src="${avUrl(p.av)}">`:'').join('')}</div></div><div style="font-size:56px;font-weight:900">${tn(t)}</div><div style="font-size:36px;font-weight:900;color:var(--gold)">Ganham um brinde surpresa! 🎁✨</div>`:'<div style="font-size:40px">Empate! A juíza Telma decide 👑</div>'}
+    <div style="display:flex;gap:14px"><button class="btn sec" id="bk">Voltar</button><button class="btn sec" id="hm">Início</button></div></div>`;
+    $('#bk').onclick=()=>{ix.win=null;save();render()};$('#hm').onclick=()=>{S.phase='home';save();render()};return}
+   app.innerHTML=`<div class="chbg" style="background-image:url(${MEDIA}/instax.webp)"></div>
+   <div class="center" style="gap:14px;padding-top:40px"><h1 class="title" style="font-size:clamp(52px,7.5vw,104px);margin:0">📸 CONCURSO INSTAX 2026 📸</h1>
+   <div style="font-size:27px;font-weight:900;max-width:1150px;text-shadow:0 2px 10px #000">A Telma é a fotógrafa, a júri e a <span style="color:var(--gold)">juíza suprema</span> 👑<br>Equipas de 2: encontrem objetos na sala e criem a fotografia mais criativa!</div>
+   <div style="font-size:24px;font-weight:800;text-shadow:0 2px 10px #000">⏱️ 1 minuto para se organizarem · 🎁 A foto mais votada ganha um <span style="color:var(--gold)">brinde surpresa</span></div>
+   <div id="ixt" style="font-size:${ix.start?110:64}px;font-weight:900;color:var(--gold);text-shadow:0 0 30px #7b2ff7">${fmt(left)}</div>
+   ${ix.teams.length?`<div class="chp">${ix.teams.map((t,i)=>`<div class="c"><div style="display:flex;gap:4px">${tm(t)}</div><span>Equipa ${i+1}</span><span class="small">${tn(t)}</span><span class="n">${ix.votes[i]||0} ⭐</span><span><button data-vm="${i}">−</button> <button data-vp="${i}">+</button></span></div>`).join('')}</div>`:'<div style="font-size:26px;font-weight:800;text-shadow:0 2px 10px #000">Carrega em Sortear equipas 🎲</div>'}
+   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+   <button class="btn" id="sort">🎲 Sortear equipas</button>
+   ${ix.start?`<button class="btn sec" id="stop">Parar ⏹</button>`:`<button class="btn" id="st" style="background:#ff2d95;color:#fff;box-shadow:0 6px 0 #a3125c">COMEÇAR ⏱️</button>`}
+   <button class="btn" id="win">Revelar vencedora 🏆</button><button class="btn sec" id="ann">🔊</button><button class="btn sec" id="hm">Início</button></div></div>`;
+   $('#sort').onclick=()=>{const r=roster().map(p=>({name:p.name,av:p.av}));for(let i=r.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}const t=[];for(let i=0;i<r.length;i+=2)t.push(r.slice(i,i+2));if(t.length>1&&t[t.length-1].length===1)t[t.length-2].push(t.pop()[0]);ix.teams=t;ix.votes={};save();render();broadcast();sfx.cheer();confetti(80)};
+   app.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>{ix.votes[b.dataset.vp]=(ix.votes[b.dataset.vp]||0)+1;sfx.join();save();render()});
+   app.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{ix.votes[b.dataset.vm]=Math.max(0,(ix.votes[b.dataset.vm]||0)-1);save();render()});
+   const st=$('#st');if(st)st.onclick=()=>{ix.start=Date.now();save();try{CHM.currentTime=0;CHM.play()}catch(e){};sfx.horn();render()};
+   const sp=$('#stop');if(sp)sp.onclick=()=>{ix.start=0;try{CHM.pause()}catch(e){};save();render()};
+   $('#win').onclick=()=>{const idx=ix.teams.map((t,i)=>i).sort((a,b)=>(ix.votes[b]||0)-(ix.votes[a]||0));const tie=idx.length>1&&(ix.votes[idx[0]]||0)===(ix.votes[idx[1]]||0);ix.win=idx.length&&!tie?idx[0]:'';ix.start=0;try{CHM.pause()}catch(e){};save();render();confetti(400);sfx.cheer()};
+   $('#ann').onclick=()=>{try{new Audio(MEDIA+'/instax.mp3').play()}catch(e){}};
+   $('#hm').onclick=()=>{ix.start=0;S.phase='home';save();render()};
+   if(ix.start){clearInterval(window._ixt);window._ixt=setInterval(()=>{const l=Math.max(0,ix.dur-(Date.now()-ix.start)/1000);const e=$('#ixt');if(e)e.textContent=fmt(l);if(l<=5&&l>0)sfx.tick();if(l<=0){clearInterval(window._ixt);ix.start=0;try{CHM.pause()}catch(e){};sfx.horn();confetti(300);save();render()}},1000)}
+   return;
+  }
   if(S.phase==='challenge'){
-   const ch=S.ch; const all=ranking(); const left=ch.start?Math.max(0,ch.dur-(Date.now()-ch.start)/1000):ch.dur;
+   const ch=S.ch; const all=roster(); const left=ch.start?Math.max(0,ch.dur-(Date.now()-ch.start)/1000):ch.dur;
    const fmt=t=>{t=Math.ceil(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-   if(ch.win!==null){const w=S.players[ch.win];
+   if(ch.win!==null){const w=roster().find(p=>p.id===ch.win);
     app.innerHTML=`<div class="chbg" style="background-image:url(${MEDIA}/lastchallenge.webp)"></div><div class="center"><h1 class="title" style="font-size:80px;margin:0">🏆 TEMOS VENCEDOR! 🏆</h1>
     ${w?`${w.av?`<img class="av pop" style="width:240px;height:240px;border-width:8px" src="${avUrl(w.av)}">`:''}<div style="font-size:64px;font-weight:900">${esc(w.name)}</div><div style="font-size:34px;font-weight:800">${ch.cnt[w.id]||0} shots 🥃 · Voucher para 2 no Lingerie! 🍽️💋</div>`:'<div style="font-size:40px">Empate! Desempate a shots 🥃</div>'}
-    <div style="display:flex;gap:14px"><button class="btn sec" id="bk">Voltar ao desafio</button><button class="btn sec" id="res">Resultados</button></div></div>`;
-    $('#bk').onclick=()=>{ch.win=null;save();render()};$('#res').onclick=()=>{S.phase='final';save();render();broadcast()};return}
+    <div style="display:flex;gap:14px"><button class="btn sec" id="bk">Voltar ao desafio</button><button class="btn sec" id="res">Resultados</button><button class="btn" id="toIx" style="background:#7b2ff7;color:#fff;box-shadow:0 6px 0 #4b1a9a">📸 Concurso Instax ➜</button></div></div>`;
+    $('#bk').onclick=()=>{ch.win=null;save();render()};$('#toIx').onclick=goInstax;$('#res').onclick=()=>{S.phase='final';save();render();broadcast()};return}
    app.innerHTML=`<div class="chbg" style="background-image:url(${MEDIA}/lastchallenge.webp)"></div>
    <div class="center" style="gap:16px;padding-top:40px"><h1 class="title" style="font-size:clamp(56px,8vw,110px);margin:0">🔥 LAST CHALLENGE 🔥</h1>
    <div style="font-size:30px;font-weight:900;max-width:1100px;text-shadow:0 2px 10px #000">Vamos sortear um <span style="color:var(--gold)">voucher para 2 pessoas no restaurante Lingerie</span> 🍽️💋<br>Leva o teu parceiro, leva o teu date ou leva a tua amiga mais louca!</div>
@@ -428,7 +481,7 @@ if(IS_TV){
    <div class="chp">${all.map(p=>{const on=ch.opt[p.id]===true,off=ch.opt[p.id]===false;return `<div class="c ${on?'on':off?'off':''}" data-t="${p.id}">${p.av?`<img src="${avUrl(p.av)}">`:''}<span>${esc(p.name)}</span>${on?`<span class="n">${ch.cnt[p.id]||0}</span><span><button data-m="${p.id}">−</button> <button data-pl="${p.id}">+</button></span>`:`<span class="small">${off?'não joga 😇':'toca para entrar'}</span>`}</div>`}).join('')}</div>
    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
    ${ch.start?`<button class="btn sec" id="stop">Parar ⏹</button>`:`<button class="btn sec" id="d1" ${ch.dur===60?'style="outline:4px solid #fff"':''}>1 minuto</button><button class="btn sec" id="d2" ${ch.dur===120?'style="outline:4px solid #fff"':''}>2 minutos</button><button class="btn" id="st" style="background:#ff2d95;color:#fff;box-shadow:0 6px 0 #a3125c">COMEÇAR 🥃</button>`}
-   <button class="btn" id="win">Revelar vencedor 🏆</button><button class="btn sec" id="ann">🔊</button><button class="btn sec" id="res">Resultados</button></div></div>`;
+   <button class="btn" id="win">Revelar vencedor 🏆</button><button class="btn sec" id="ann">🔊</button><button class="btn sec" id="res">Resultados</button><button class="btn" id="toIx" style="background:#7b2ff7;color:#fff;box-shadow:0 6px 0 #4b1a9a">📸 Concurso Instax ➜</button></div></div>`;
    app.querySelectorAll('[data-t]').forEach(e=>e.onclick=ev=>{if(ev.target.tagName==='BUTTON')return;const id=e.dataset.t;ch.opt[id]=ch.opt[id]===true?false:true;save();render();sendTo(id)});
    app.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{ch.cnt[b.dataset.pl]=(ch.cnt[b.dataset.pl]||0)+1;sfx.join();save();render()});
    app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ch.cnt[b.dataset.m]=Math.max(0,(ch.cnt[b.dataset.m]||0)-1);save();render()});
@@ -436,7 +489,7 @@ if(IS_TV){
    const st=$('#st');if(st)st.onclick=()=>{ch.start=Date.now();save();try{CHM.currentTime=0;CHM.play()}catch(e){};sfx.horn();render()};
    const sp=$('#stop');if(sp)sp.onclick=()=>{ch.start=0;try{CHM.pause()}catch(e){};save();render()};
    $('#win').onclick=()=>{const on=all.filter(p=>ch.opt[p.id]);on.sort((a,b)=>(ch.cnt[b.id]||0)-(ch.cnt[a.id]||0));const tie=on.length>1&&(ch.cnt[on[0].id]||0)===(ch.cnt[on[1].id]||0);ch.win=on.length&&!tie?on[0].id:'';ch.start=0;try{CHM.pause()}catch(e){};save();render();confetti(400);sfx.cheer()};
-   $('#ann').onclick=()=>{try{new Audio(MEDIA+'/lastchallenge.mp3').play()}catch(e){}};
+   $('#ann').onclick=()=>{try{new Audio(MEDIA+'/lastchallenge.mp3').play()}catch(e){}};$('#toIx').onclick=goInstax;
    $('#res').onclick=()=>{ch.start=0;S.phase='final';save();render();broadcast()};
    if(ch.start){clearInterval(window._cht);window._cht=setInterval(()=>{const l=Math.max(0,ch.dur-(Date.now()-ch.start)/1000);const e=$('#cht');if(e)e.textContent=(t=>{t=Math.ceil(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')})(l);if(l<=5&&l>0)sfx.tick();if(l<=0){clearInterval(window._cht);ch.start=0;try{CHM.pause()}catch(e){};sfx.horn();confetti(300);save();render()}},1000)}
    return;
@@ -445,13 +498,14 @@ if(IS_TV){
    const rk=ranking(),c=shotsCfg(); const top=[rk[1],rk[0],rk[2]];const hs=[200,260,150];
    app.innerHTML=`<div class="center" style="gap:26px"><h2 class="title" style="font-size:64px;margin:0">🏆 Resultados 🏆</h2>
    <div class="podium">${top.map((p,i)=>p?`<div class="pod pop">${p.av?`<img class="av" style="width:110px;height:110px" src="${avUrl(p.av)}">`:''}<span>${esc(p.name)}</span><span style="color:var(--gold)">${p.score}</span><div class="blk" style="height:${hs[i]}px">${[2,1,3][i]}</div></div>`:'').join('')}</div>
+   <div class="raisband">${RAISINS}</div>
    <h2 class="title" style="font-size:48px;margin:10px 0 0">Distribuição de shots 🥃</h2>
    <div class="ctrl">1 shot por cada <button id="nm">−</button><b style="font-size:30px">${c.n}</b><button id="np">+</button> erradas &nbsp;·&nbsp; último lugar +<button id="em">−</button><b style="font-size:30px">${c.extra}</b><button id="ep">+</button></div>
    <div class="shots">${rk.map((p,i)=>{const s=shotsOf(p,rk);return `<div class="shot">${p.av?`<img class="av" style="width:54px;height:54px;border-width:3px" src="${avUrl(p.av)}">`:''}<span style="flex:1">${esc(p.name)}<br><span class="small">${p.wrong} erradas</span></span><span style="font-size:26px">${s?('🥃'.repeat(Math.min(s,8))+(s>8?'+':'')):'😇'} ${s}</span></div>`}).join('')}</div>
    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="btn" id="lc" style="background:#ff2d95;color:#fff;box-shadow:0 6px 0 #a3125c">🔥 LAST CHALLENGE</button><button class="btn" id="again">Jogar outra parte</button><button class="btn sec" id="reset">Novo jogo (limpar jogadores)</button></div></div>`;
    const upd=()=>{save();render();broadcast()};
    $('#nm').onclick=()=>{c.n=Math.max(1,c.n-1);upd()};$('#np').onclick=()=>{c.n++;upd()};$('#em').onclick=()=>{c.extra=Math.max(0,c.extra-1);upd()};$('#ep').onclick=()=>{c.extra++;upd()};
-   $('#lc').onclick=()=>{S.ch={dur:60,start:0,cnt:{},opt:{},win:null};S.phase='challenge';save();render();broadcast();confetti(200);try{const a=new Audio(MEDIA+'/lastchallenge.mp3');a.play()}catch(e){}};
+   $('#lc').onclick=goChallenge;
    $('#again').onclick=()=>{S.phase='home';save();render()};
    $('#reset').onclick=()=>{S={phase:'home',code:S.code,players:{},cfg:S.cfg};save();render()};
   }
@@ -484,7 +538,7 @@ else {
  function vib(){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
 
  function form(){
-  app.innerHTML=`<div class="center ph"><h1 class="title" style="font-size:48px;margin:0">QUEM FOI?</h1><div style="font-weight:800">Sala ${esc(code)}</div>
+  app.innerHTML=`<div class="center ph"><div class="raisband" style="width:100%">${RAISINS}</div><h1 class="title" style="font-size:48px;margin:0">QUEM FOI?</h1><div style="font-weight:800">Sala ${esc(code)}</div>
   <div style="font-weight:800">Quem és tu?</div>
   <div class="pick">${Object.entries(PEOPLE).map(([k,p])=>`<button data-k="${k}" class="${me.av===k?'sel':''}"><img class="av" src="${avUrl(k)}">${esc(p.n)}</button>`).join('')}</div>
   <input id="nm" maxlength="20" placeholder="Ou escreve o teu nome" value="${esc(me.name)}">
@@ -495,11 +549,11 @@ else {
  }
  function render(){
   if(!st){return}
-  const key=st.phase+'|'+st.opt+'|'+(st.q?st.q.n:'')+'|'+st.answered+'|'+st.open+'|'+(st.me&&st.me.score)+'|'+st.pos+'|'+st.shots;
+  const key=st.phase+'|'+st.opt+'|'+st.team+'|'+(st.q?st.q.n:'')+'|'+st.answered+'|'+st.open+'|'+(st.me&&st.me.score)+'|'+st.pos+'|'+st.shots;
   if(key===lastKey)return; lastKey=key;
   const meS=st.me||{};
   const head=`<div style="display:flex;justify-content:space-between;width:100%;padding:10px 16px;font-weight:800">${meS.av?`<span style="display:flex;align-items:center;gap:8px"><img class="av" style="width:34px;height:34px;border-width:2px" src="${avUrl(meS.av)}">${esc(meS.name)}</span>`:`<span>${esc(meS.name||'')}</span>`}<span>${meS.score||0} pts</span></div>`;
-  if(st.phase==='lobby'||st.phase==='home'){app.innerHTML=head+`<div class="center ph"><div class="big">Estás dentro! 🎉</div><div style="font-size:22px">Olha para a TV 📺</div><div class="hint">O jogo começa quando a Telma carregar em Começar.</div></div>`;return}
+  if(st.phase==='lobby'||st.phase==='home'){app.innerHTML=head+`<div class="center ph"><div class="raisband" style="width:100%">${RAISINS}</div><div class="big">Estás dentro! 🎉</div><div style="font-size:22px">Olha para a TV 📺</div><div class="hint">O jogo começa quando a Telma carregar em Começar.</div></div>`;return}
   if(st.phase==='question'){
    if(st.answered){app.innerHTML=head+`<div class="center ph"><div class="big">Resposta enviada! ⏳</div><div class="hint">Espera pelos outros…</div></div>`;return}
    app.innerHTML=head+`<div class="small" style="padding:0 16px;text-align:center">${st.q.n}/${st.q.of} · ${esc(st.q.text)}</div>${st.open?'':'<div class="hint" style="text-align:center">🔊 Ouve a pergunta…</div>'}
@@ -514,6 +568,10 @@ else {
    if(ok){confetti(60)}
    return;
   }
+  if(st.phase==='instax'){
+   app.innerHTML=head+`<div class="center ph"><div class="big">📸 Concurso Instax 2026</div><div style="font-size:20px;font-weight:800">A Telma é a fotógrafa e a juíza suprema 👑<br>Encontrem objetos na sala e façam a foto mais criativa!</div>
+   ${st.team?`<div class="res" style="background:#7b2ff7"><div style="font-size:20px">A tua equipa</div><div class="big">${esc(st.team)}</div></div>`:'<div class="hint">À espera do sorteio das equipas 🎲</div>'}
+   <div>🎁 A foto mais votada ganha um brinde surpresa!</div></div>`;return}
   if(st.phase==='challenge'){
    app.innerHTML=head+`<div class="center ph"><div class="big">🔥 LAST CHALLENGE 🔥</div><div style="font-size:20px;font-weight:800">Voucher para 2 no restaurante Lingerie 🍽️💋<br>Leva o teu parceiro, o teu date ou a tua amiga mais louca!</div>
    <div>Quem beber mais shots no tempo, ganha 🥃<br><span class="hint">Só entra quem quiser!</span></div>
