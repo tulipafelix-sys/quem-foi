@@ -454,7 +454,7 @@ if(IS_TV){
    <button class="btn" id="sort">🎲 Sortear equipas</button>
    ${ix.start?`<button class="btn sec" id="stop">Parar ⏹</button>`:`<button class="btn" id="st" style="background:#ff2d95;color:#fff;box-shadow:0 6px 0 #a3125c">COMEÇAR ⏱️</button>`}
    <button class="btn" id="win">Revelar vencedora 🏆</button><button class="btn sec" id="ann">🔊</button><button class="btn sec" id="hm">Início</button></div></div>`;
-   $('#sort').onclick=()=>{const r=roster().map(p=>({name:p.name,av:p.av}));for(let i=r.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}const t=[];for(let i=0;i<r.length;i+=2)t.push(r.slice(i,i+2));if(t.length>1&&t[t.length-1].length===1)t[t.length-2].push(t.pop()[0]);ix.teams=t;ix.votes={};save();render();broadcast();sfx.cheer();confetti(80)};
+   $('#sort').onclick=()=>{const r=roster().filter(p=>p.av!=='telma'&&!/^telma$/i.test(p.name.trim())).map(p=>({name:p.name,av:p.av}));for(let i=r.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[r[i],r[j]]=[r[j],r[i]]}const t=[];for(let i=0;i<r.length;i+=2)t.push(r.slice(i,i+2));if(t.length>1&&t[t.length-1].length===1)t[t.length-2].push(t.pop()[0]);ix.teams=t;ix.votes={};save();render();broadcast();sfx.cheer();confetti(80)};
    app.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>{ix.votes[b.dataset.vp]=(ix.votes[b.dataset.vp]||0)+1;sfx.join();save();render()});
    app.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{ix.votes[b.dataset.vm]=Math.max(0,(ix.votes[b.dataset.vm]||0)-1);save();render()});
    const st=$('#st');if(st)st.onclick=()=>{ix.start=Date.now();save();try{CHM.currentTime=0;CHM.play()}catch(e){};sfx.horn();render()};
