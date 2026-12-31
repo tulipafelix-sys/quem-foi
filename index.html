@@ -320,7 +320,7 @@ if(IS_TV){
  function scheduleAuto(ms){clearTimeout(autoT);if(S.auto===false)return;const ph=S.phase,qi=S.qi;autoT=setTimeout(()=>{if(S.phase===ph&&S.qi===qi&&S.auto!==false)next()},ms)}
  function goInstax(){clearInterval(window._cht);try{CHM.pause()}catch(e){};S.ix={teams:[],votes:{},start:0,dur:60,win:null};S.phase='instax';save();render();broadcast();confetti(150);try{new Audio(MEDIA+'/instax.mp3').play()}catch(e){}}
  function goChallenge(){S.ch={dur:60,start:0,cnt:{},opt:{},win:null};S.phase='challenge';save();if(!peer&&S.code)startPeer();render();broadcast();confetti(200);try{new Audio(MEDIA+'/lastchallenge.mp3').play()}catch(e){}}
- function roster(){const pl=Object.values(S.players||{});return pl.length?ranking():Object.entries(PEOPLE).map(([k,p])=>({id:'x_'+k,name:p.n,av:k}))}
+ function roster(){const pl=Object.values(S.players||{});return pl.length?ranking():Object.entries(PEOPLE).filter(([k])=>k!=='telma').map(([k,p])=>({id:'x_'+k,name:p.n,av:k}))}
  function top3(){const rk=ranking().filter(p=>p.score>0).slice(0,3);if(!rk.length)return'';return `<div class="mini3">${rk.map((p,i)=>`<div>${p.av?`<img src="${avUrl(p.av)}">`:''}${['🥇','🥈','🥉'][i]} ${esc(p.name)}</div>`).join('')}</div>`}
  function toast(){const old=$('#toast');if(old)old.remove();const d=document.createElement('div');d.id='toast';d.className='toast';d.innerHTML=jokeHTML(nextJoke());document.body.appendChild(d);setTimeout(()=>d.remove(),6500)}
  function shotsOf(p,rk){const c=shotsCfg();let s=Math.floor(p.wrong/c.n);if(rk.length>1&&rk[rk.length-1].id===p.id)s+=c.extra;return s}
@@ -550,7 +550,7 @@ else {
  function form(){
   app.innerHTML=`<div class="center ph"><div class="raisband" style="width:100%">${RAISINS}</div><h1 class="title" style="font-size:48px;margin:0">QUEM FOI?</h1><div style="font-weight:800">Sala ${esc(code)}</div>
   <div style="font-weight:800">Quem és tu?</div>
-  <div class="pick">${Object.entries(PEOPLE).map(([k,p])=>`<button data-k="${k}" class="${me.av===k?'sel':''}"><img class="av" src="${avUrl(k)}">${esc(p.n)}</button>`).join('')}</div>
+  <div class="pick">${Object.entries(PEOPLE).filter(([k])=>k!=='telma').map(([k,p])=>`<button data-k="${k}" class="${me.av===k?'sel':''}"><img class="av" src="${avUrl(k)}">${esc(p.n)}</button>`).join('')}</div>
   <input id="nm" maxlength="20" placeholder="Ou escreve o teu nome" value="${esc(me.name)}">
   <button class="btn" id="ent">Entrar 🎉</button><div id="stat" class="hint"></div></div>`;
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{me.av=b.dataset.k;me.name=PEOPLE[me.av].n;$('#nm').value=me.name;app.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('sel',x===b));vib()});
