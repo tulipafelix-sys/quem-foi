@@ -342,6 +342,23 @@ if(IS_TV){
  jokeOk=j=>{if(!j[2])return true;if(!S.order||S.qi==null||S.qi<0)return false;const last=S.phase==='question'?S.qi-1:S.qi;for(let i=0;i<=last&&i<S.order.length;i++){if(Q[S.order[i]].text.includes(j[2]))return true}return false};
  let autoT=null;
  function scheduleAuto(ms){clearTimeout(autoT);if(S.auto===false)return;const ph=S.phase,qi=S.qi;autoT=setTimeout(()=>{if(S.phase===ph&&S.qi===qi&&S.auto!==false)next()},ms)}
+ function stopAll(){clearInterval(timerI);timerI=null;clearTimeout(autoT);clearInterval(window._cht);clearInterval(window._ixt);clearInterval(window._intro);clearInterval(window._conga);clearInterval(window._lj);try{audioEl&&audioEl.pause()}catch(e){};try{CHM.pause()}catch(e){};try{speechSynthesis.cancel()}catch(e){}}
+ function exitMenu(){
+  if($('#exitov')){$('#exitov').remove();return}
+  const d=document.createElement('div');d.id='exitov';d.style.cssText='position:fixed;inset:0;background:#000b;z-index:100;display:grid;place-items:center';
+  d.innerHTML=`<div class="center" style="background:#23103F;border:4px solid #FFC526;border-radius:28px;padding:34px 44px;flex:none;gap:16px"><h2 class="title" style="font-size:52px;margin:0">Sair?</h2>
+  <button class="btn" id="ex1">↩️ Continuar a jogar</button>
+  <button class="btn sec" id="ex2">🏠 Ir para o início (mantém os jogadores)</button>
+  <button class="btn sec" id="ex4">🎬 Ecrã de espera</button>
+  <button class="btn sec" id="ex3" style="background:#e21b3c;color:#fff">🧹 Terminar e limpar tudo</button></div>`;
+  document.body.appendChild(d);
+  const close=()=>d.remove();
+  $('#ex1').onclick=close; d.onclick=e=>{if(e.target===d)close()};
+  $('#ex2').onclick=()=>{close();stopAll();S.phase='home';save();render();broadcast()};
+  $('#ex4').onclick=()=>{close();stopAll();S.phase='intro';save();render();broadcast()};
+  $('#ex3').onclick=()=>{close();stopAll();S={phase:'home',code:S.code,players:{},cfg:S.cfg};save();render()};
+ }
+ addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();exitMenu()}});
  function goInstax(){clearInterval(window._cht);try{CHM.pause()}catch(e){};S.ix={teams:[],votes:{},start:0,dur:60,win:null};S.phase='instax';save();render();broadcast();confetti(150);try{new Audio(MEDIA+'/instax.mp3').play()}catch(e){}}
  function goChallenge(){S.ch={dur:60,start:0,cnt:{},opt:{},win:null};S.phase='challenge';save();if(!peer&&S.code)startPeer();render();broadcast();confetti(200);try{new Audio(MEDIA+'/lastchallenge.mp3').play()}catch(e){}}
  function roster(){const pl=Object.values(S.players||{});return pl.length?ranking():Object.entries(PEOPLE).filter(([k])=>k!=='telma').map(([k,p])=>({id:'x_'+k,name:p.n,av:k}))}
@@ -413,6 +430,8 @@ if(IS_TV){
   if(!$('#mus')){const b=document.createElement('button');b.id='mus';b.className='mus';document.body.appendChild(b);b.onclick=()=>{musicOn=!musicOn;b.textContent=musicOn?'🎵':'🔇';render()}}
   $('#mus').textContent=musicOn?'🎵':'🔇';$('#mus').style.display=S.phase==='intro'?'none':'';
   if(!$('#autob')){const b=document.createElement('button');b.id='autob';b.className='mus';b.style.left='70px';document.body.appendChild(b);b.onclick=()=>{S.auto=S.auto===false?true:false;save();if(S.auto!==false&&(S.phase==='reveal'||S.phase==='board'))scheduleAuto(2500);else clearTimeout(autoT);render()}}
+  if(!$('#exitb')){const b=document.createElement('button');b.id='exitb';b.className='mus';b.style.bottom='120px';b.textContent='✕ Sair';document.body.appendChild(b);b.onclick=exitMenu}
+  $('#exitb').style.display=S.phase==='home'?'none':'';
   $('#autob').style.display=(S.phase==='question'||S.phase==='reveal'||S.phase==='board')?'':'none';
   $('#autob').textContent=S.auto===false?'▶️ Avançar sozinho: OFF':'⏸️ Avançar sozinho: ON';
   clearInterval(window._lj);
