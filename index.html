@@ -44,6 +44,22 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 .players{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
 .pl{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:20px;width:120px}
 .pl .ini{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:900;background:#ffffff33;border:4px solid var(--gold)}
+.mini3{position:fixed;left:16px;bottom:14px;display:flex;gap:10px;z-index:5}
+.mini3 div{display:flex;align-items:center;gap:6px;background:#00000055;border-radius:40px;padding:4px 12px 4px 4px;font-weight:800;font-size:18px}
+.mini3 img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+.joke{display:flex;align-items:center;gap:18px;background:linear-gradient(90deg,#ff2d95cc,#7b2ff7cc);border-radius:24px;padding:14px 26px;font-weight:900;font-size:26px;max-width:min(1000px,94vw);text-align:left;box-shadow:0 8px 30px #0008}
+.joke img{width:96px;height:96px;border-radius:50%;border:4px solid #fff;object-fit:cover;flex:none}
+.toast{position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:20;animation:tin .5s ease-out}
+@keyframes tin{from{transform:translate(-50%,-150%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.mus{position:fixed;left:12px;top:10px;z-index:30;background:#00000055;color:#fff;border:0;border-radius:30px;font-size:20px;padding:6px 12px;cursor:pointer}
+.chbg{position:fixed;inset:0;background-size:cover;background-position:center;z-index:-1;filter:brightness(.55)}
+.chp{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:96vw}
+.chp .c{display:flex;flex-direction:column;align-items:center;gap:4px;background:#00000066;border-radius:18px;padding:10px 12px;font-weight:800;min-width:120px;cursor:pointer;border:3px solid transparent}
+.chp .c.on{border-color:var(--gold);background:#ff2d9555}
+.chp .c.off{opacity:.45}
+.chp .c img{width:80px;height:80px;border-radius:50%;object-fit:cover}
+.chp .n{font-size:40px;color:var(--gold)}
+.chp .c button{font-size:22px;padding:4px 12px;border-radius:10px;border:0;font-weight:900}
 .rank{width:min(900px,92vw);display:flex;flex-direction:column;gap:10px}
 .row{display:flex;align-items:center;gap:16px;background:#ffffff18;border-radius:16px;padding:10px 18px;font-weight:800;font-size:26px}
 .row .pos{width:40px;font-weight:900;color:var(--gold)}
@@ -194,6 +210,42 @@ let AC=null; const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioCo
 function tone(f,d,type='sine',v=.2,at=0){try{const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime+at);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+at+d);o.connect(g).connect(a.destination);o.start(a.currentTime+at);o.stop(a.currentTime+at+d)}catch(e){}}
 const sfx={cheer(){[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.25,i*.09))},fail(){tone(220,.5,'sawtooth',.15);tone(160,.7,'sawtooth',.15,.25)},tick(){tone(880,.05,'square',.05)},join(){tone(660,.12,'triangle',.2);tone(990,.15,'triangle',.2,.1)}};
 
+sfx.horn=()=>{[0,.18,.36].forEach(a=>{tone(233,.16,'sawtooth',.3,a);tone(311,.16,'sawtooth',.25,a)});tone(233,1.1,'sawtooth',.3,.6);tone(311,1.1,'sawtooth',.25,.6)};
+const JOKES=[
+['telma','A Telma é linda, a Telma é perfeita, a Telma é maravilhosa e a mais bonita de Vila d\'Este 👑'],
+['telma','Lembrete oficial: a Telma tem sempre razão. Sempre. ✨'],
+['telma','Este jogo é patrocinado pela anfitriã mais bonita de 2027. Sim, a Telma 🥂'],
+['telma','Quem não aplaudir a Telma agora bebe um shot 👏🥃'],
+['tiago','O Tiago acha que este ecrã é todo bege. Para ele tudo é pastel 🎨'],
+['tiago','Segunda-feira, 2 cervejas: o Tiago já está a cantar 🍺🎶'],
+['pedro','Se piscares os olhos, o Pedro já adormeceu 😴'],
+['pedro','O Pedro mandou uma mensagem. Prepara-te para 1 hora de chamada 📞'],
+['raquel','Regra da casa da Raquel: sapatos à porta, sassiness à vontade 💅'],
+['raquel','A Raquel adormeceu durante esta frase 💤'],
+['francisca','A Francisca já evangelizou 3 pessoas desde o início do jogo 🙏'],
+['francisca','Alguém dê água à Francisca. Ela come sede 💧'],
+['francisca','Rave ou missa? A Francisca vai às duas 🪩⛪'],
+['sofia','O jantar era às 20h. A Sofia? Ainda está no banho 🚿'],
+['sofia','Shanti shanti... a Sofia está a meditar enquanto vocês erram 🧘‍♀️'],
+['catarina_alta','A Victoria\'s Secret ainda está à espera da Catarina Alta 👠'],
+['catarina_alta','O pombo da Catarina Alta está a ver o jogo e já tem mais pontos que vocês 🐦'],
+['catarina_baixa','Atualização: a Catarina Baixa tem as duas sobrancelhas hoje. Confirmado 👀'],
+['catarina_baixa','A avó da Catarina Baixa ainda a procura desde as 4 da manhã 👵🏃‍♀️'],
+['tiago_castelo','Cuidado com o que dizes: o Tiago Castelo destrói humoristas 🎤🔥'],
+['tiago_castelo','O Tiago Castelo já ligou 4 vezes para casa para saber se o bebé está bem 🐣'],
+['','Quem erra bebe. Quem acerta... bebe na mesma, é Passagem de Ano 🥃'],
+];
+let jokeI=Math.floor(Math.random()*JOKES.length);
+function nextJoke(){jokeI=(jokeI+1)%JOKES.length;return JOKES[jokeI]}
+function jokeHTML(j,cls=''){return `<div class="joke pop ${cls}">${j[0]?`<img src="${avUrl(j[0])}" alt="">`:'<div style="font-size:70px">🥂</div>'}<span>${esc(j[1])}</span></div>`}
+const BGM=new Audio(MEDIA+'/bgm.mp3'); BGM.loop=true; BGM.volume=.3;
+const CHM=new Audio(MEDIA+'/challenge.mp3'); CHM.loop=true; CHM.volume=.6;
+let musicOn=true, bgmVol=.3;
+function music(mode){ // 'bg' | 'low' | 'off'
+ bgmVol = mode==='bg'?.3:mode==='low'?.07:0;
+ if(!musicOn||mode==='off'){try{BGM.pause()}catch(e){};return}
+ BGM.volume=bgmVol; if(BGM.paused)BGM.play().catch(()=>{});
+}
 const params=new URLSearchParams(location.search);
 const IS_TV=!params.get('sala');
 requestAnimationFrame(loop);
@@ -231,6 +283,7 @@ if(IS_TV){
    else {p.name=String(m.name||p.name).slice(0,20); if(PEOPLE[m.av])p.av=m.av}
    save(); render(); sendTo(id);
   }
+  if(m.t==='optin'){const p=S.players[m.id];if(p&&S.ch){S.ch.opt[m.id]=!!m.v;save();render();sendTo(m.id)}return}
   if(m.t==='answer'){
    const p=S.players[m.id]; if(!p||S.phase!=='question'||!S.qStart)return;
    const key=S.qi; if(p.ans[key]!=null)return;
@@ -245,6 +298,8 @@ if(IS_TV){
  }
  function countPast(){return S.qi} // quem entra a meio conta como errado nas anteriores
  function ranking(){return Object.values(S.players).sort((a,b)=>b.score-a.score)}
+ function top3(){const rk=ranking().filter(p=>p.score>0).slice(0,3);if(!rk.length)return'';return `<div class="mini3">${rk.map((p,i)=>`<div>${p.av?`<img src="${avUrl(p.av)}">`:''}${['🥇','🥈','🥉'][i]} ${esc(p.name)}</div>`).join('')}</div>`}
+ function toast(){const old=$('#toast');if(old)old.remove();const d=document.createElement('div');d.id='toast';d.className='toast';d.innerHTML=jokeHTML(nextJoke());document.body.appendChild(d);setTimeout(()=>d.remove(),6500)}
  function shotsOf(p,rk){const c=shotsCfg();let s=Math.floor(p.wrong/c.n);if(rk.length>1&&rk[rk.length-1].id===p.id)s+=c.extra;return s}
  function pubState(id){
   const p=S.players[id]; const rk=ranking(); const pos=rk.findIndex(x=>x.id===id)+1;
@@ -255,6 +310,7 @@ if(IS_TV){
    if(S.phase!=='question'){base.correct=q.c; base.mine=p?p.ans[S.qi]||null:null}
   }
   if(S.phase==='final'&&p)base.shots=shotsOf(p,rk);
+  if(S.phase==='challenge'&&S.ch)base.opt=S.ch.opt[id]==null?null:S.ch.opt[id];
   return base;
  }
  function sendTo(id){const c=conns[id];if(c&&c.open)try{c.send(pubState(id))}catch(e){}}
@@ -287,6 +343,7 @@ if(IS_TV){
   S.phase='reveal';save();render();broadcast();
   const any=Object.values(S.players).some(p=>p.ans[S.qi]&&p.ans[S.qi].ok); any?sfx.cheer():sfx.fail();
   confetti(80);
+  if(Math.random()<.35)setTimeout(toast,1500);
  }
  function next(){
   if(S.phase==='reveal'){S.phase='board';save();render();broadcast();return}
@@ -300,6 +357,11 @@ if(IS_TV){
  }
  function render(){
   fxOn = S.phase==='home'||S.phase==='lobby'||S.phase==='final';
+  if(S.phase!=='challenge'){try{CHM.pause()}catch(e){}}
+  music(S.phase==='home'?'off':S.phase==='question'?'low':S.phase==='challenge'?'off':'bg');
+  if(!$('#mus')){const b=document.createElement('button');b.id='mus';b.className='mus';document.body.appendChild(b);b.onclick=()=>{musicOn=!musicOn;b.textContent=musicOn?'🎵':'🔇';render()}}
+  $('#mus').textContent=musicOn?'🎵':'🔇';
+  clearInterval(window._lj);
   app.classList.toggle('fit', S.phase==='question'||S.phase==='reveal');
   const pl=Object.values(S.players||{});
   if(S.phase==='home'){
@@ -316,8 +378,10 @@ if(IS_TV){
    <div class="lobby"><div class="qrbox"><div id="qr"></div><div style="margin-top:10px;font-size:22px">Lê o código e entra!</div><div style="font-size:16px;margin-top:4px">Sala <b style="font-size:30px">${S.code}</b></div></div>
    <div><div style="font-size:28px;font-weight:900;margin-bottom:16px">${pl.length} ${pl.length===1?'jogador':'jogadores'} ${S.online?'':' · a ligar…'} ${S.err?'· erro: '+esc(S.err):''}</div>
    <div class="players">${pl.map(p=>`<div class="pl pop">${p.av?`<img class="av" style="width:96px;height:96px" src="${avUrl(p.av)}">`:`<div class="ini">${esc(p.name[0]||'?')}</div>`}<span>${esc(p.name)}</span></div>`).join('')}</div>
+   <div id="lj" style="margin-top:22px;display:flex;justify-content:center">${jokeHTML(JOKES[jokeI])}</div>
    <div style="margin-top:28px;display:flex;gap:14px;justify-content:center"><button class="btn" id="go" ${pl.length?'':'disabled style="opacity:.5"'}>Começar 🚀</button><button class="btn sec" id="back">Voltar</button></div></div></div>`;
    try{new QRCode($('#qr'),{text:joinUrl(),width:300,height:300,colorDark:'#2a0b5e'})}catch(e){$('#qr').textContent=joinUrl()}
+   window._lj=setInterval(()=>{const e=$('#lj');if(e)e.innerHTML=jokeHTML(nextJoke())},7000);
    $('#go').onclick=()=>{ac();startQ(0)}; $('#back').onclick=()=>{S.phase='home';save();render()};
    return;
   }
@@ -327,7 +391,7 @@ if(IS_TV){
    app.innerHTML=`<div class="tvtop"><span>Pergunta ${S.qi+1} de ${S.order.length}</span><span id="tnum" style="font-size:44px;color:var(--gold)">${S.qStart?TIME:'🔊'}</span><span>${n} de ${pl.length} responderam</span></div>
    <div class="qtext">${esc(q.text)}</div><div class="bar"><i id="tbar" style="width:${S.qStart?100:0}%"></i></div>
    <div class="grid">${q.opts.map((o,i)=>tileHTML(o,i,q,false)).join('')}</div>
-   <div style="position:fixed;right:18px;bottom:14px;display:flex;gap:10px"><button class="btn sec" id="rep">🔊 Ouvir outra vez</button><button class="btn sec" id="skip">Revelar já</button></div>`;
+   <div style="position:fixed;right:18px;bottom:14px;display:flex;gap:10px"><button class="btn sec" id="rep">🔊 Ouvir outra vez</button><button class="btn sec" id="skip">Revelar já</button></div>${top3()}`;
    $('#rep').onclick=()=>{try{if(q.audio){const a=new Audio(q.audio);a.play()}else speak(q.text,()=>{})}catch(e){}};
    $('#skip').onclick=()=>{if(!S.qStart){S.qStart=Date.now()}reveal()};
    if(S.qStart&&!timerI)runTimer();
@@ -338,14 +402,44 @@ if(IS_TV){
    app.innerHTML=`<div class="tvtop"><span>Pergunta ${S.qi+1} de ${S.order.length}</span><span style="color:var(--gold)">Foi ${esc(label(q.opts[q.c]))}! 🎉</span><span>${okN} acertaram</span></div>
    <div class="qtext">${esc(q.text)}</div>
    <div class="grid">${q.opts.map((o,i)=>tileHTML(o,i,q,true)).join('')}</div>
-   <div style="position:fixed;right:18px;bottom:14px"><button class="btn" id="nx">Placar ➜</button></div>`;
+   <div style="position:fixed;right:18px;bottom:14px"><button class="btn" id="nx">Placar ➜</button></div>${top3()}`;
    $('#nx').onclick=next; return;
   }
   if(S.phase==='board'){
    const rk=ranking();
-   app.innerHTML=`<div class="center"><h2 class="title" style="font-size:60px;margin:0">Placar</h2><div class="rank">${rk.slice(0,10).map((p,i)=>`<div class="row pop" style="animation-delay:${i*.07}s"><span class="pos">${i+1}</span>${p.av?`<img class="av" style="width:56px;height:56px;border-width:3px" src="${avUrl(p.av)}">`:''}<span class="nm">${esc(p.name)}</span>${S.gain[p.id]?`<span class="gain">+${S.gain[p.id]}</span>`:`<span class="gain" style="color:#ff8a9a">🥃</span>`}<span>${p.score}</span></div>`).join('')}</div>
+   app.innerHTML=`<div class="center"><h2 class="title" style="font-size:60px;margin:0">Placar</h2><div class="rank">${rk.slice(0,10).map((p,i)=>`<div class="row pop" style="animation-delay:${i*.07}s"><span class="pos">${['🥇','🥈','🥉'][i]||i+1}</span>${p.av?`<img class="av" style="width:56px;height:56px;border-width:3px" src="${avUrl(p.av)}">`:''}<span class="nm">${esc(p.name)}</span>${S.gain[p.id]?`<span class="gain">+${S.gain[p.id]}</span>`:`<span class="gain" style="color:#ff8a9a">🥃</span>`}<span>${p.score}</span></div>`).join('')}</div>
+   ${jokeHTML(nextJoke())}
    <button class="btn" id="nx">${S.qi+1<S.order.length?'Próxima pergunta ➜':'Ver resultados 🏆'}</button></div>`;
    $('#nx').onclick=next; return;
+  }
+  if(S.phase==='challenge'){
+   const ch=S.ch; const all=ranking(); const left=ch.start?Math.max(0,ch.dur-(Date.now()-ch.start)/1000):ch.dur;
+   const fmt=t=>{t=Math.ceil(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+   if(ch.win!==null){const w=S.players[ch.win];
+    app.innerHTML=`<div class="chbg" style="background-image:url(${MEDIA}/lastchallenge.webp)"></div><div class="center"><h1 class="title" style="font-size:80px;margin:0">🏆 TEMOS VENCEDOR! 🏆</h1>
+    ${w?`${w.av?`<img class="av pop" style="width:240px;height:240px;border-width:8px" src="${avUrl(w.av)}">`:''}<div style="font-size:64px;font-weight:900">${esc(w.name)}</div><div style="font-size:34px;font-weight:800">${ch.cnt[w.id]||0} shots 🥃 · Voucher para 2 no Lingerie! 🍽️💋</div>`:'<div style="font-size:40px">Empate! Desempate a shots 🥃</div>'}
+    <div style="display:flex;gap:14px"><button class="btn sec" id="bk">Voltar ao desafio</button><button class="btn sec" id="res">Resultados</button></div></div>`;
+    $('#bk').onclick=()=>{ch.win=null;save();render()};$('#res').onclick=()=>{S.phase='final';save();render();broadcast()};return}
+   app.innerHTML=`<div class="chbg" style="background-image:url(${MEDIA}/lastchallenge.webp)"></div>
+   <div class="center" style="gap:16px;padding-top:40px"><h1 class="title" style="font-size:clamp(56px,8vw,110px);margin:0">🔥 LAST CHALLENGE 🔥</h1>
+   <div style="font-size:30px;font-weight:900;max-width:1100px;text-shadow:0 2px 10px #000">Vamos sortear um <span style="color:var(--gold)">voucher para 2 pessoas no restaurante Lingerie</span> 🍽️💋<br>Leva o teu parceiro, leva o teu date ou leva a tua amiga mais louca!</div>
+   <div style="font-size:26px;font-weight:800;text-shadow:0 2px 10px #000">🥃 Competição de shots: quem beber mais shots no tempo, ganha!<br><span class="small" style="font-size:20px">Só entra quem quiser. Quem não bebe, torce e grita 📣</span></div>
+   <div id="cht" style="font-size:${ch.start?120:70}px;font-weight:900;color:var(--gold);text-shadow:0 0 30px #ff2d95">${fmt(left)}</div>
+   <div class="chp">${all.map(p=>{const on=ch.opt[p.id]===true,off=ch.opt[p.id]===false;return `<div class="c ${on?'on':off?'off':''}" data-t="${p.id}">${p.av?`<img src="${avUrl(p.av)}">`:''}<span>${esc(p.name)}</span>${on?`<span class="n">${ch.cnt[p.id]||0}</span><span><button data-m="${p.id}">−</button> <button data-pl="${p.id}">+</button></span>`:`<span class="small">${off?'não joga 😇':'toca para entrar'}</span>`}</div>`}).join('')}</div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+   ${ch.start?`<button class="btn sec" id="stop">Parar ⏹</button>`:`<button class="btn sec" id="d1" ${ch.dur===60?'style="outline:4px solid #fff"':''}>1 minuto</button><button class="btn sec" id="d2" ${ch.dur===120?'style="outline:4px solid #fff"':''}>2 minutos</button><button class="btn" id="st" style="background:#ff2d95;color:#fff;box-shadow:0 6px 0 #a3125c">COMEÇAR 🥃</button>`}
+   <button class="btn" id="win">Revelar vencedor 🏆</button><button class="btn sec" id="ann">🔊</button><button class="btn sec" id="res">Resultados</button></div></div>`;
+   app.querySelectorAll('[data-t]').forEach(e=>e.onclick=ev=>{if(ev.target.tagName==='BUTTON')return;const id=e.dataset.t;ch.opt[id]=ch.opt[id]===true?false:true;save();render();sendTo(id)});
+   app.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{ch.cnt[b.dataset.pl]=(ch.cnt[b.dataset.pl]||0)+1;sfx.join();save();render()});
+   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ch.cnt[b.dataset.m]=Math.max(0,(ch.cnt[b.dataset.m]||0)-1);save();render()});
+   const d1=$('#d1'),d2=$('#d2');if(d1)d1.onclick=()=>{ch.dur=60;save();render()};if(d2)d2.onclick=()=>{ch.dur=120;save();render()};
+   const st=$('#st');if(st)st.onclick=()=>{ch.start=Date.now();save();try{CHM.currentTime=0;CHM.play()}catch(e){};sfx.horn();render()};
+   const sp=$('#stop');if(sp)sp.onclick=()=>{ch.start=0;try{CHM.pause()}catch(e){};save();render()};
+   $('#win').onclick=()=>{const on=all.filter(p=>ch.opt[p.id]);on.sort((a,b)=>(ch.cnt[b.id]||0)-(ch.cnt[a.id]||0));const tie=on.length>1&&(ch.cnt[on[0].id]||0)===(ch.cnt[on[1].id]||0);ch.win=on.length&&!tie?on[0].id:'';ch.start=0;try{CHM.pause()}catch(e){};save();render();confetti(400);sfx.cheer()};
+   $('#ann').onclick=()=>{try{new Audio(MEDIA+'/lastchallenge.mp3').play()}catch(e){}};
+   $('#res').onclick=()=>{ch.start=0;S.phase='final';save();render();broadcast()};
+   if(ch.start){clearInterval(window._cht);window._cht=setInterval(()=>{const l=Math.max(0,ch.dur-(Date.now()-ch.start)/1000);const e=$('#cht');if(e)e.textContent=(t=>{t=Math.ceil(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')})(l);if(l<=5&&l>0)sfx.tick();if(l<=0){clearInterval(window._cht);ch.start=0;try{CHM.pause()}catch(e){};sfx.horn();confetti(300);save();render()}},1000)}
+   return;
   }
   if(S.phase==='final'){
    const rk=ranking(),c=shotsCfg(); const top=[rk[1],rk[0],rk[2]];const hs=[200,260,150];
@@ -354,9 +448,10 @@ if(IS_TV){
    <h2 class="title" style="font-size:48px;margin:10px 0 0">Distribuição de shots 🥃</h2>
    <div class="ctrl">1 shot por cada <button id="nm">−</button><b style="font-size:30px">${c.n}</b><button id="np">+</button> erradas &nbsp;·&nbsp; último lugar +<button id="em">−</button><b style="font-size:30px">${c.extra}</b><button id="ep">+</button></div>
    <div class="shots">${rk.map((p,i)=>{const s=shotsOf(p,rk);return `<div class="shot">${p.av?`<img class="av" style="width:54px;height:54px;border-width:3px" src="${avUrl(p.av)}">`:''}<span style="flex:1">${esc(p.name)}<br><span class="small">${p.wrong} erradas</span></span><span style="font-size:26px">${s?('🥃'.repeat(Math.min(s,8))+(s>8?'+':'')):'😇'} ${s}</span></div>`}).join('')}</div>
-   <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="btn" id="again">Jogar outra parte</button><button class="btn sec" id="reset">Novo jogo (limpar jogadores)</button></div></div>`;
+   <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="btn" id="lc" style="background:#ff2d95;color:#fff;box-shadow:0 6px 0 #a3125c">🔥 LAST CHALLENGE</button><button class="btn" id="again">Jogar outra parte</button><button class="btn sec" id="reset">Novo jogo (limpar jogadores)</button></div></div>`;
    const upd=()=>{save();render();broadcast()};
    $('#nm').onclick=()=>{c.n=Math.max(1,c.n-1);upd()};$('#np').onclick=()=>{c.n++;upd()};$('#em').onclick=()=>{c.extra=Math.max(0,c.extra-1);upd()};$('#ep').onclick=()=>{c.extra++;upd()};
+   $('#lc').onclick=()=>{S.ch={dur:60,start:0,cnt:{},opt:{},win:null};S.phase='challenge';save();render();broadcast();confetti(200);try{const a=new Audio(MEDIA+'/lastchallenge.mp3');a.play()}catch(e){}};
    $('#again').onclick=()=>{S.phase='home';save();render()};
    $('#reset').onclick=()=>{S={phase:'home',code:S.code,players:{},cfg:S.cfg};save();render()};
   }
@@ -400,7 +495,7 @@ else {
  }
  function render(){
   if(!st){return}
-  const key=st.phase+'|'+(st.q?st.q.n:'')+'|'+st.answered+'|'+st.open+'|'+(st.me&&st.me.score)+'|'+st.pos+'|'+st.shots;
+  const key=st.phase+'|'+st.opt+'|'+(st.q?st.q.n:'')+'|'+st.answered+'|'+st.open+'|'+(st.me&&st.me.score)+'|'+st.pos+'|'+st.shots;
   if(key===lastKey)return; lastKey=key;
   const meS=st.me||{};
   const head=`<div style="display:flex;justify-content:space-between;width:100%;padding:10px 16px;font-weight:800">${meS.av?`<span style="display:flex;align-items:center;gap:8px"><img class="av" style="width:34px;height:34px;border-width:2px" src="${avUrl(meS.av)}">${esc(meS.name)}</span>`:`<span>${esc(meS.name||'')}</span>`}<span>${meS.score||0} pts</span></div>`;
@@ -417,6 +512,14 @@ else {
    app.innerHTML=head+`<div class="center ph"><div class="res" style="background:${ok?'#26890c':'#e21b3c'}"><div class="big">${ok?'Acertaste! 🎉':(m?'Erraste! 🥃':'Não respondeste! 🥃')}</div>${ok?`<div style="font-size:34px;font-weight:900">+${m.pts}</div>`:''}<div style="margin-top:8px">Era: <b>${esc(label(st.q.opts[st.correct]))}</b></div></div>
    <div style="font-size:24px;font-weight:900">${st.pos}.º lugar de ${st.total}</div><div class="hint">${meS.score} pontos · ${meS.wrong} erradas</div></div>`;
    if(ok){confetti(60)}
+   return;
+  }
+  if(st.phase==='challenge'){
+   app.innerHTML=head+`<div class="center ph"><div class="big">🔥 LAST CHALLENGE 🔥</div><div style="font-size:20px;font-weight:800">Voucher para 2 no restaurante Lingerie 🍽️💋<br>Leva o teu parceiro, o teu date ou a tua amiga mais louca!</div>
+   <div>Quem beber mais shots no tempo, ganha 🥃<br><span class="hint">Só entra quem quiser!</span></div>
+   ${st.opt===true?'<div class="res" style="background:#ff2d95"><div class="big">Estás dentro! 🥃</div><div>Olha para a TV e prepara-te!</div></div>':st.opt===false?'<div class="res" style="background:#ffffff22"><div class="big">Ficas a torcer 📣</div></div>':''}
+   <div style="display:flex;gap:12px"><button class="btn" id="yes" style="background:#ff2d95;color:#fff">Eu entro! 🔥</button><button class="btn sec" id="no">Fico a ver 😇</button></div></div>`;
+   $('#yes').onclick=()=>{vib();try{conn.send({t:'optin',id:me.id,v:true})}catch(e){}};$('#no').onclick=()=>{vib();try{conn.send({t:'optin',id:me.id,v:false})}catch(e){}};
    return;
   }
   if(st.phase==='final'){
