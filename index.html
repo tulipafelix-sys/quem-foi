@@ -134,7 +134,18 @@ const Q = [
 ["Quem chegou quase meia hora atrasada ao exame nacional de Português do 9.º ano?",["Sofia","Catarina Baixa","Catarina Alta","Pedro"],2],
 ["Quem arrasou um comediante de stand-up no próprio espetáculo dele?",["Pedro","Tiago Castelo","Tiago","Telma"],1],
 ["Quem achava que \"pastel\" eram todas as tonalidades de bege do mundo?",["Tiago","Tiago Castelo","Pedro","Francisca"],0],
-["Quem apanha borracheiras à segunda-feira com 2 cervejas?",["Pedro","Tiago","Tiago Castelo","Sofia"],1]
+["Quem apanha borracheiras à segunda-feira com 2 cervejas?",["Pedro","Tiago","Tiago Castelo","Sofia"],1],
+["Em casa de quem não se pode entrar de sapatos calçados?",["Francisca","Raquel","Telma","Catarina Baixa"],1],
+["Quem se deita na cama e adormece num segundo?",["Telma","Catarina Alta","Raquel","Francisca"],2],
+["Com quem nunca sabes o que vais encontrar: a 100%, a 300% ou a 0%?",["Francisca","Sofia","Raquel","Telma"],0],
+["Quem está em todo o lado e arranja sempre forma de aparecer quando o convidas?",["Tiago","Pedro","Tiago Castelo","Francisca"],1],
+["Com quem uma simples mensagem se transforma numa chamada de 1 hora?",["Telma","Sofia","Pedro","Catarina Alta"],2],
+["Quem já se meteu em cada uma que acha que tem 7 vidas?",["Pedro","Tiago Castelo","Tiago","Sofia"],0],
+["Quem se queixa da energia e da rebeldia dos filhos, mas consegue ser pior do que eles?",["Catarina Baixa","Francisca","Raquel","Sofia"],1],
+["Quem não perde uma única oportunidade para bailar?",["Raquel","Telma","Francisca","Catarina Alta"],2],
+["Quem adora evangelizar pessoas?",["Francisca","Catarina Baixa","Pedro","Raquel"],0],
+["Quem tanto pode estar numa rave às 10 da manhã de domingo como na missa?",["Sofia","Francisca","Telma","Tiago"],1],
+["Quem anda sempre cheia de sede, porque \"tu comes sede\"?",["Raquel","Sofia","Tiago Castelo","Francisca"],3]
 ].map((x,i)=>({n:i+1,text:x[0],opts:x[1],c:x[2],audio:(window.QF_AUDIO&&window.QF_AUDIO[i+1])||`${MEDIA}/q${String(i+1).padStart(2,'0')}.mp3`}));
 const EXTRA = window.QF_EXTRA || [];   // perguntas novas: [texto,[4 opções],índice certo,urlAudio?]
 EXTRA.forEach(x=>Q.push({n:Q.length+1,text:x[0],opts:x[1],c:x[2],audio:x[3]||''}));
@@ -236,7 +247,7 @@ if(IS_TV){
 
  function create(part){
   const r=(a,b)=>[...Array(b-a).keys()].map(i=>i+a);
-  const P1=[...r(0,17),34,35,38,41,43], P2=[...r(17,34),36,37,39,40,42], extra=r(44,Q.length);
+  const P1=[...r(0,17),34,35,38,41,43,44,46,48,50,52,54], P2=[...r(17,34),36,37,39,40,42,45,47,49,51,53], extra=r(55,Q.length);
   const order=part===1?P1:part===2?[...P2,...extra]:[...r(0,Q.length)];
   const keep=S.players||{};
   for(const k in keep){keep[k].score=0;keep[k].wrong=0;keep[k].ans={}}
@@ -280,7 +291,7 @@ if(IS_TV){
    app.innerHTML=`<div class="center"><h1 class="title" style="font-size:clamp(60px,10vw,140px);margin:0">QUEM FOI?</h1>
    <div style="font-size:30px;font-weight:800">🥂 Aleijadinhos da cabeça · Passagem de Ano 2027 🎆</div>
    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:20px">
-   <button class="btn" data-p="1">Parte 1 (22)</button><button class="btn" data-p="2">Parte 2 (22)</button><button class="btn" data-p="0">Jogo inteiro (${Q.length})</button></div>
+   <button class="btn" data-p="1">Parte 1 (28)</button><button class="btn" data-p="2">Parte 2 (27)</button><button class="btn" data-p="0">Jogo inteiro (${Q.length})</button></div>
    <div class="hint">Abre isto no portátil ligado à TV e põe em ecrã inteiro (F11).</div></div>`;
    app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ac();create(+b.dataset.p)});
    return;
