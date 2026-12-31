@@ -64,8 +64,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 .chp .c img{width:80px;height:80px;border-radius:50%;object-fit:cover}
 .chp .n{font-size:40px;color:var(--gold)}
 .chp .c button{font-size:22px;padding:4px 12px;border-radius:10px;border:0;font-weight:900}
-.istage{position:relative;width:100vw;height:52vh;overflow:hidden}
-.ia{position:absolute;bottom:8vh;width:15vh;height:15vh;transition:left 1.2s ease-in-out}
+.istage{position:relative;width:100vw;height:60vh;overflow:hidden}
+.ia{position:absolute;bottom:22vh;width:17vh;height:17vh;transition:left 1.2s ease-in-out}
 .ia .ib{width:100%;height:100%;border-radius:50%;border:5px solid #FFC526;object-fit:cover;box-shadow:0 8px 0 #E0286F;background:#fff}
 .ia .nm{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);background:#fff;color:#23103F;font-weight:800;font-size:16px;padding:2px 10px;border-radius:8px;white-space:nowrap;border:3px solid #23103F}
 .ia .bub{position:absolute;left:50%;bottom:112%;transform:translateX(-50%);background:#fff;color:#23103F;font-weight:900;font-size:20px;padding:10px 16px;border-radius:18px;white-space:nowrap;border:4px solid #23103F;animation:pop .4s}
@@ -79,11 +79,11 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px}
 @keyframes boing{0%,100%{transform:scale(1)}30%{transform:scale(1.18,.82)}60%{transform:scale(.88,1.14) translateY(-20px)}}
 @keyframes head{0%,100%{transform:translateX(0)}25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}
 @keyframes trick{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-170px) rotate(200deg) scale(1.2)}85%{transform:translateY(0) rotate(360deg)}100%{transform:none}}
-.conga{position:absolute;bottom:1vh;display:flex;gap:10px;animation:conga 11s linear forwards}
+.conga{position:absolute;bottom:4vh;display:flex;gap:10px;animation:conga 11s linear forwards}
 .conga img{width:9vh;height:9vh;border-radius:50%;border:4px solid #FFC526;object-fit:cover;animation:hop .5s ease-in-out infinite}
 .conga img:nth-child(even){animation-delay:.25s}
 @keyframes conga{from{transform:translateX(-120%)}to{transform:translateX(110vw)}}
-.march{position:fixed;left:0;bottom:0;width:38vw;animation:march 16s linear infinite;background:#FFC526;border-radius:20px 20px 0 0;padding:0 8px}
+.march{position:fixed;left:0;bottom:0;width:26vw;animation:march 16s linear infinite;background:#FFC526;border-radius:20px 20px 0 0;padding:0 8px}
 @keyframes march{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.05)}}
 .rank{width:min(900px,92vw);display:flex;flex-direction:column;gap:10px}
@@ -421,7 +421,7 @@ if(IS_TV){
   if(S.phase==='intro'){
    const ks=Object.keys(PEOPLE); const anims=['a-hop','a-wig','a-sway','a-boing','a-head'];
    const LINES=['Quem trouxe as passas?! 🍇','Bora, bora, bora! 🥳','Já posso beber? 🥂','Eu vou ganhar isto 😎','Shhh... estou concentrada 🤓','Alguém viu o meu copo? 🍷','2027, estamos prontos! 🎆','Doze passas, zero juízo! 🍇','Quem foi?? 👀','Isto vai correr mal... 😂','Dança comigo! 💃','Mais um shot? 🥃','Eu sei as respostas todas 🤫','Já é meia-noite?! ⏰','Vamos lá, Aleijadinhos! 🙌'];
-   app.innerHTML=`<div class="center" style="justify-content:flex-start;gap:6px;padding-top:3vh">
+   app.innerHTML=`<div class="center" style="flex:none;justify-content:flex-start;gap:6px;padding-top:3vh">
    <div class="flyer" style="text-align:center;padding:14px 40px 16px"><h1 style="align-items:center"><span style="font-size:clamp(36px,6vh,80px)">Aleijadinhos,</span><span style="font-size:clamp(36px,6vh,80px)"><span style="color:#B8124F">Catarinas</span> <span style="color:#1748B5">e Tiagos</span></span></h1></div>
    <div class="title" style="font-size:clamp(34px,5.5vh,70px);animation:pulse 2s ease-in-out infinite;margin-top:10px">O jogo já vai começar... 🥂</div></div>
    <div class="istage" id="stg">${ks.map((k,i)=>`<div class="ia ${anims[i%anims.length]}" data-k="${k}" style="left:${4+i*(88/ks.length)}%"><img class="ib" src="${avUrl(k)}" style="animation-delay:${(i*.17).toFixed(2)}s"><div class="nm">${esc(PEOPLE[k].n)}</div></div>`).join('')}</div>
