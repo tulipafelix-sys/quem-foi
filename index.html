@@ -116,7 +116,7 @@ const bus={cls:[],subs:{},seen:new Set(),onstatus:null,
  up(){return this.cls.some(c=>c.connected)}};
 const TIME = 20;                                   // segundos por pergunta
 const PEOPLE = {
-  tiago:{n:'Tiago (T)'}, sofia:{n:'Sofia'}, pedro:{n:'Pedro'}, raquel:{n:'Raquel'}, francisca:{n:'Francisca'},
+  tiago:{n:'🎷 Tiago'}, sofia:{n:'Sofia'}, pedro:{n:'Pedro'}, raquel:{n:'Raquel'}, francisca:{n:'Francisca'},
   catarina_alta:{n:'Catarina Alta'}, catarina_baixa:{n:'Catarina Baixa'}, telma:{n:'Telma'}, tiago_castelo:{n:'Tiago Castelo'}
 };
 const KEY = {'Tiago':'tiago','Sofia':'sofia','Pedro':'pedro','Raquel':'raquel','Francisca':'francisca','Catarina Alta':'catarina_alta','Catarina Baixa':'catarina_baixa','Catarina':'catarina_baixa','Telma':'telma','Tiago Castelo':'tiago_castelo'};
@@ -200,7 +200,7 @@ const app = $('#app');
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const avUrl = k=>`${MEDIA}/av_${k}.webp`;
 const peopleOf = opt => { if(KEY[opt]) return [KEY[opt]]; const ks=opt.split(' e ').map(s=>KEY[s.trim()]); return ks.every(Boolean)?ks:[]; };
-const label = opt => !peopleOf(opt).length ? opt : opt.split(' e ').map(s=>s.trim()==='Tiago'?'Tiago (T)':(s.trim()==='Catarina'?'Catarina Baixa':s.trim())).join(' e ');
+const label = opt => !peopleOf(opt).length ? opt : opt.split(' e ').map(s=>s.trim()==='Tiago'?'🎷 Tiago':(s.trim()==='Catarina'?'Catarina Baixa':s.trim())).join(' e ');
 const SHAPES = [
  '<svg viewBox="0 0 40 40" class="shape"><polygon points="20,4 37,35 3,35" fill="#fff"/></svg>',
  '<svg viewBox="0 0 40 40" class="shape"><polygon points="20,2 38,20 20,38 2,20" fill="#fff"/></svg>',
@@ -316,6 +316,8 @@ if(IS_TV){
  }
  function countPast(){return S.qi} // quem entra a meio conta como errado nas anteriores
  function ranking(){return Object.values(S.players).sort((a,b)=>b.score-a.score)}
+ let autoT=null;
+ function scheduleAuto(ms){clearTimeout(autoT);if(S.auto===false)return;const ph=S.phase,qi=S.qi;autoT=setTimeout(()=>{if(S.phase===ph&&S.qi===qi&&S.auto!==false)next()},ms)}
  function goInstax(){clearInterval(window._cht);try{CHM.pause()}catch(e){};S.ix={teams:[],votes:{},start:0,dur:60,win:null};S.phase='instax';save();render();broadcast();confetti(150);try{new Audio(MEDIA+'/instax.mp3').play()}catch(e){}}
  function goChallenge(){S.ch={dur:60,start:0,cnt:{},opt:{},win:null};S.phase='challenge';save();if(!peer&&S.code)startPeer();render();broadcast();confetti(200);try{new Audio(MEDIA+'/lastchallenge.mp3').play()}catch(e){}}
  function roster(){const pl=Object.values(S.players||{});return pl.length?ranking():Object.entries(PEOPLE).map(([k,p])=>({id:'x_'+k,name:p.n,av:k}))}
@@ -366,9 +368,11 @@ if(IS_TV){
   const any=Object.values(S.players).some(p=>p.ans[S.qi]&&p.ans[S.qi].ok); any?sfx.cheer():sfx.fail();
   confetti(80);
   if(Math.random()<.35)setTimeout(toast,1500);
+  scheduleAuto(7000);
  }
  function next(){
-  if(S.phase==='reveal'){S.phase='board';save();render();broadcast();return}
+  clearTimeout(autoT);
+  if(S.phase==='reveal'){S.phase='board';save();render();broadcast();scheduleAuto(7000);return}
   if(S.qi+1<S.order.length)startQ(S.qi+1); else {S.phase='final';save();render();broadcast();confetti(300);sfx.cheer()}
  }
 
@@ -383,6 +387,9 @@ if(IS_TV){
   music(S.phase==='home'?'off':S.phase==='question'?'low':(S.phase==='challenge'||(S.phase==='instax'&&S.ix&&S.ix.start))?'off':'bg');
   if(!$('#mus')){const b=document.createElement('button');b.id='mus';b.className='mus';document.body.appendChild(b);b.onclick=()=>{musicOn=!musicOn;b.textContent=musicOn?'🎵':'🔇';render()}}
   $('#mus').textContent=musicOn?'🎵':'🔇';
+  if(!$('#autob')){const b=document.createElement('button');b.id='autob';b.className='mus';b.style.left='70px';document.body.appendChild(b);b.onclick=()=>{S.auto=S.auto===false?true:false;save();if(S.auto!==false&&(S.phase==='reveal'||S.phase==='board'))scheduleAuto(2500);else clearTimeout(autoT);render()}}
+  $('#autob').style.display=(S.phase==='question'||S.phase==='reveal'||S.phase==='board')?'':'none';
+  $('#autob').textContent=S.auto===false?'▶️ Avançar sozinho: OFF':'⏸️ Avançar sozinho: ON';
   clearInterval(window._lj);
   app.classList.toggle('fit', S.phase==='question'||S.phase==='reveal');
   const pl=Object.values(S.players||{});
